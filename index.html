@@ -727,6 +727,52 @@ footer {
 
 </div>
 
+<!-- BUDGET SCREEN -->
+
+<div id="budgetScreen" style="display:none;">
+
+<button class="secondary back" onclick="closeBudget()">← Back to Trip</button>
+
+<div class="topbar">
+    <h2>💰 Trip Budget</h2>
+    <button class="primary" onclick="showBudgetForm()">+ Add Item</button>
+</div>
+
+<!-- BUDGET ENTRY FORM -->
+
+<div class="panel" id="budgetForm" style="display:none;">
+
+    <h2 id="budgetFormTitle">New Budget Item</h2>
+    <input type="hidden" id="budgetItemId">
+
+    <label>Category</label>
+    <select id="budgetCategory">
+        <option value="Flights">Flights</option>
+        <option value="Land travel">Land travel</option>
+        <option value="Accommodation">Accommodation</option>
+        <option value="Activities">Activities</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Description</label>
+    <input id="budgetDescription" placeholder="e.g. White water rafting – Chiang Mai">
+
+    <label>Amount</label>
+    <input id="budgetAmount" type="number" min="0" step="0.01" placeholder="e.g. 150">
+
+    <div class="form-buttons">
+        <button class="primary" onclick="saveBudgetItem()">Save Item</button>
+        <button class="secondary" onclick="hideBudgetForm()">Cancel</button>
+    </div>
+
+</div>
+
+<!-- BUDGET TABLE -->
+
+<div id="budgetDetails"></div>
+
+</div>
+
 </main>
 
 <!-- DETAILS MODAL -->
@@ -1045,6 +1091,7 @@ function renderTrip() {
     renderItineraryTable(days, trip);
     renderMobileItinerary(days, trip);
     renderBookings();
+    renderBudgetSummary();
 }
 
 // TABLE HELPERS
@@ -1762,6 +1809,233 @@ function showDayItems(type,date) {
 
 renderTrips();
 
+// TRIP BUDGET
+
+function openBudget() {
+    const trip = getCurrentTrip();
+    if (!trip) return;
+
+    if (!trip.budgetItems) trip.budgetItems = [];
+
+    document.getElementById("tripScreen").style.display = "none";
+    document.getElementById("budgetScreen").style.display = "block";
+
+    hideBudgetForm();
+    renderBudget();
+}
+
+function closeBudget() {
+    document.getElementById("budgetScreen").style.display = "none";
+    document.getElementById("tripScreen").style.display = "block";
+
+    renderBudgetSummary();
+}
+
+function showBudgetForm() {
+    document.getElementById("budgetFormTitle").textContent = "New Budget Item";
+    document.getElementById("budgetItemId").value = "";
+    document.getElementById("budgetCategory").value = "Flights";
+    document.getElementById("budgetDescription").value = "";
+    document.getElementById("budgetAmount").value = "";
+
+    document.getElementById("budgetForm").style.display = "block";
+}
+
+function hideBudgetForm() {
+    document.getElementById("budgetForm").style.display = "none";
+}
+
+function saveBudgetItem() {
+    const trip = getCurrentTrip();
+    if (!trip) return;
+
+    if (!trip.budgetItems) trip.budgetItems = [];
+
+    const id = document.getElementById("budgetItemId").value;
+    const category = document.getElementById("budgetCategory").value;
+    const description = document.getElementById("budgetDescription").value.trim();
+    const amount = document.getElementById("budgetAmount").value;
+
+    if (!description || amount === "" || Number(amount) < 0) {
+        alert("Please enter a description and a valid amount.");
+        return;
+    }
+
+    if (id) {
+        const item = trip.budgetItems.find(item => String(item.id) === id);
+
+        if (item) {
+            item.category = category;
+            item.description = description;
+            item.amount = Number(amount);
+        }
+    } else {
+        trip.budgetItems.push({
+            id: Date.now(),
+            category,
+            description,
+            amount: Number(amount)
+        });
+    }
+
+    saveData();
+    hideBudgetForm();
+    renderBudget();
+    renderBudgetSummary();
+}
+
+function editBudgetItem(id) {
+    const trip = getCurrentTrip();
+    const item = trip.budgetItems.find(item => String(item.id) === String(id));
+
+    if (!item) return;
+
+    document.getElementById("budgetFormTitle").textContent = "Edit Budget Item";
+    document.getElementById("budgetItemId").value = item.id;
+    document.getElementById("budgetCategory").value = item.category;
+    document.getElementById("budgetDescription").value = item.description;
+    document.getElementById("budgetAmount").value = item.amount;
+
+    document.getElementById("budgetForm").style.display = "block";
+}
+
+function deleteBudgetItem(id) {
+    const trip = getCurrentTrip();
+    if (!trip) return;
+
+    if (!confirm("Delete this budget item?")) return;
+
+    trip.budgetItems = trip.budgetItems.filter(
+        item => String(item.id) !== String(id)
+    );
+
+    saveData();
+    renderBudget();
+    renderBudgetSummary();
+}
+
+function renderBudget() {
+    const trip = getCurrentTrip();
+    if (!trip) return;
+
+    if (!trip.budgetItems) trip.budgetItems = [];
+
+    const categories = [
+        "Flights",
+        "Land travel",
+        "Accommodation",
+        "Activities",
+        "Other"
+    ];
+
+    let html = `
+        <div class="panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+
+    trip.budgetItems.forEach(item => {
+        html += `
+            <tr>
+                <td>${escapeHTML(item.category)}</td>
+                <td>${escapeHTML(item.description)}</td>
+                <td>${escapeHTML(trip.currency)} ${money(item.amount)}</td>
+                <td>
+                    <button class="secondary" onclick="editBudgetItem(${Number(item.id)})">Edit</button>
+                    <button class="secondary" onclick="deleteBudgetItem(${Number(item.id)})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    if (trip.budgetItems.length === 0) {
+        html += `
+            <tr>
+                <td colspan="4">No budget items added yet.</td>
+            </tr>
+        `;
+    }
+
+    const total = trip.budgetItems.reduce(
+        (sum, item) => sum + Number(item.amount || 0), 0
+    );
+
+    html += `
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="2">Total</th>
+                        <th>${escapeHTML(trip.currency)} ${money(total)}</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("budgetDetails").innerHTML = html;
+}
+
+function renderBudgetSummary() {
+    const trip = getCurrentTrip();
+    if (!trip) return;
+
+    if (!trip.budgetItems) trip.budgetItems = [];
+
+    const categories = [
+        "Flights",
+        "Land travel",
+        "Accommodation",
+        "Activities",
+        "Other"
+    ];
+
+    let html = `
+        <table>
+            <tbody>
+    `;
+
+    let total = 0;
+
+    categories.forEach(category => {
+        const subtotal = trip.budgetItems
+            .filter(item => item.category === category)
+            .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+        total += subtotal;
+
+        html += `
+            <tr>
+                <td>${category}</td>
+                <td style="text-align:right;">
+                    ${escapeHTML(trip.currency)} ${money(subtotal)}
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `
+            <tr>
+                <th>Total</th>
+                <th style="text-align:right;">
+                    ${escapeHTML(trip.currency)} ${money(total)}
+                </th>
+            </tr>
+            </tbody>
+        </table>
+    `;
+
+    document.getElementById("budgetSummary").innerHTML = html;
+}
+    
 </script>
 
 </body>
