@@ -85,7 +85,7 @@ h2 { font-size: 21px; }
     margin-bottom: 20px;
 }
 
-#tripForm, #activityForm, #travelForm,
+#tripForm, #tripEditForm, #activityForm, #travelForm,
 #accommodationForm, #bookingForm {
     display: none;
 }
@@ -450,6 +450,45 @@ footer {
 
     <div id="tripOverview"></div>
 
+<!-- EDIT TRIP FORM -->
+
+<div class="panel" id="tripEditForm">
+
+    <h2>Edit Trip Details</h2>
+
+    <label>Trip name</label>
+    <input id="editName">
+
+    <label>Destinations</label>
+    <input id="editDestination">
+
+    <label>Departure date</label>
+    <input id="editStart" type="date">
+
+    <label>Return date</label>
+    <input id="editEnd" type="date">
+
+    <label>Budget</label>
+    <input id="editBudget" type="number" min="0">
+
+    <label>Currency</label>
+    <select id="editCurrency">
+        <option value="AUD">AUD – Australian Dollar</option>
+        <option value="USD">USD – US Dollar</option>
+        <option value="GBP">GBP – British Pound</option>
+        <option value="EUR">EUR – Euro</option>
+        <option value="CNY">CNY – Chinese Yuan</option>
+        <option value="INR">INR – Indian Rupee</option>
+        <option value="THB">THB – Thai Baht</option>
+    </select>
+
+    <div class="form-buttons">
+        <button class="primary" onclick="saveTripChanges()">Save Changes</button>
+        <button class="secondary" onclick="hideTripEditForm()">Cancel</button>
+    </div>
+
+</div>
+    
     <!-- DAILY ITINERARY -->
 
     <div class="section">
@@ -541,7 +580,7 @@ footer {
             <input id="travelTo" placeholder="Destination">
 
             <label>Provider / Company (optional)</label>
-            <input id="travelProvider" placeholder="e.g. China Eastern">
+            <input id="travelProvider" placeholder="e.g. Cebu Pacific">
 
             <label>Booking reference (optional)</label>
             <input id="travelReference" placeholder="Confirmation number">
@@ -850,6 +889,92 @@ function goHome() {
     window.scrollTo(0,0);
 }
 
+// EDIT EXISTING TRIP
+
+function showTripEditForm() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    document.getElementById("editName").value = trip.name;
+    document.getElementById("editDestination").value = trip.destination;
+    document.getElementById("editStart").value = trip.start;
+    document.getElementById("editEnd").value = trip.end;
+    document.getElementById("editBudget").value = trip.budget || "";
+    document.getElementById("editCurrency").value = trip.currency || "AUD";
+
+    document.getElementById("tripEditForm").style.display = "block";
+    document.getElementById("tripEditForm").scrollIntoView({behavior:"smooth"});
+}
+
+function hideTripEditForm() {
+    document.getElementById("tripEditForm").style.display = "none";
+}
+
+function saveTripChanges() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    let name = document.getElementById("editName").value.trim();
+    let destination = document.getElementById("editDestination").value.trim();
+    let start = document.getElementById("editStart").value;
+    let end = document.getElementById("editEnd").value;
+    let budget = document.getElementById("editBudget").value;
+    let currency = document.getElementById("editCurrency").value;
+
+    if (!name || !destination || !start || !end) {
+        alert("Please complete the trip name, destination and dates.");
+        return;
+    }
+
+    if (end < start) {
+        alert("Return date cannot be before departure date.");
+        return;
+    }
+
+    // Check whether existing entries fall outside the revised dates.
+
+    let dayAfterEnd = new Date(end + "T12:00:00");
+    dayAfterEnd.setDate(dayAfterEnd.getDate() + 1);
+
+    let dayAfterEndString =
+        dayAfterEnd.getFullYear() + "-" +
+        String(dayAfterEnd.getMonth()+1).padStart(2,"0") + "-" +
+        String(dayAfterEnd.getDate()).padStart(2,"0");
+
+    let hasOutsideEntries =
+        Object.keys(trip.dailyPlaces || {}).some(d => d < start || d > end) ||
+        (trip.activities || []).some(a => a.date < start || a.date > end) ||
+        (trip.travel || []).some(t => t.date < start || t.date > end) ||
+        (trip.accommodations || []).some(a =>
+            a.checkin < start || a.checkout > dayAfterEndString
+        ) ||
+        (trip.bookings || []).some(b => b.date < start || b.date > end);
+
+    if (hasOutsideEntries) {
+        let proceed = confirm(
+            "Some existing itinerary entries, accommodation or bookings " +
+            "will fall outside the revised trip dates. They will NOT be deleted, " +
+            "but may no longer appear in the itinerary.\n\n" +
+            "Do you want to continue?"
+        );
+
+        if (!proceed) return;
+    }
+
+    // Update the existing trip, preserving all its other information.
+
+    trip.name = name;
+    trip.destination = destination;
+    trip.start = start;
+    trip.end = end;
+    trip.budget = budget;
+    trip.currency = currency;
+
+    saveData();
+    hideTripEditForm();
+    renderTrip();
+}
+    
 // DATES AND DAILY ITINERARY
 
 function getDays(trip) {
@@ -873,9 +998,15 @@ function renderTrip() {
 
     let days = getDays(trip);
 
-    document.getElementById("tripOverview").innerHTML = `
+   document.getElementById("tripOverview").innerHTML = `
         <div class="trip-header">
             <h2>${escapeHTML(trip.name)}</h2>
+            <p>📍 ${escapeHTML(trip.destination)}</p>
+            <p>📅 ${formatDate(trip.start)} – ${formatDate(trip.end)}</p>
+            <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " + Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
+            <p>🗓 ${days.length} days</p>
+            <button class="secondary" onclick="showTripEditForm()">✏ Edit Trip Details</button>
+        </div>`;
             <p>📍 ${escapeHTML(trip.destination)}</p>
             <p>📅 ${formatDate(trip.start)} – ${formatDate(trip.end)}</p>
             <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " + Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
