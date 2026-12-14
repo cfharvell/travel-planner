@@ -85,7 +85,7 @@ h2 { font-size: 21px; }
     margin-bottom: 20px;
 }
 
-#tripForm, #activityForm {
+#tripForm, #activityForm, #accommodationForm, #bookingForm {
     display: none;
 }
 
@@ -120,10 +120,19 @@ textarea { min-height: 80px; resize: vertical; }
     color: white;
     padding: 23px;
     border-radius: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .trip-header p { color: #d1ded8; font-size: 14px; }
+
+.section {
+    margin-top: 30px;
+}
+
+.section-title {
+    border-bottom: 1px solid #dce3dd;
+    padding-bottom: 10px;
+}
 
 .day {
     background: white;
@@ -143,15 +152,15 @@ textarea { min-height: 80px; resize: vertical; }
 
 .day-content { padding: 15px 18px; }
 
-.activity {
+.activity, .record {
     border-left: 3px solid #28765d;
-    padding: 8px 12px;
+    padding: 10px 12px;
     margin-bottom: 14px;
     background: #f8faf7;
 }
 
-.activity h4 { margin: 3px 0 7px; font-size: 15px; }
-.activity p { margin: 5px 0; font-size: 13px; color: #68776f; }
+.activity h4, .record h4 { margin: 3px 0 7px; font-size: 15px; }
+.activity p, .record p { margin: 5px 0; font-size: 13px; color: #68776f; }
 
 .activity-actions { display: flex; gap: 7px; margin-top: 10px; }
 
@@ -181,8 +190,6 @@ footer {
 </header>
 
 <main>
-
-<!-- HOME SCREEN -->
 
 <div id="homeScreen">
 
@@ -230,59 +237,155 @@ footer {
 
 </div>
 
-<!-- INDIVIDUAL TRIP SCREEN -->
-
 <div id="tripScreen">
 
     <button class="secondary back" onclick="goHome()">← Back to My Trips</button>
 
     <div id="tripOverview"></div>
 
-    <div class="topbar">
-        <h2>Daily Itinerary</h2>
-        <button class="primary" onclick="showActivityForm()">+ Add Activity</button>
-    </div>
+    <!-- ITINERARY -->
 
-    <div class="panel" id="activityForm">
-
-        <h2 id="activityFormTitle">New Activity</h2>
-
-        <input type="hidden" id="activityId">
-
-        <label>Date</label>
-        <select id="activityDate"></select>
-
-        <label>Activity name</label>
-        <input id="activityName" placeholder="e.g. Visit the Great Wall">
-
-        <label>Category</label>
-        <select id="activityCategory">
-            <option value="Sightseeing">Sightseeing</option>
-            <option value="Transport">Transport</option>
-            <option value="Accommodation">Accommodation</option>
-            <option value="Food & Drink">Food & Drink</option>
-            <option value="Walking / Hiking">Walking / Hiking</option>
-            <option value="Activity / Tour">Activity / Tour</option>
-            <option value="Other">Other</option>
-        </select>
-
-        <label>Time (optional)</label>
-        <input id="activityTime" type="time">
-
-        <label>Location (optional)</label>
-        <input id="activityLocation" placeholder="Address or location">
-
-        <label>Notes (optional)</label>
-        <textarea id="activityNotes" placeholder="Details, booking information, things to remember..."></textarea>
-
-        <div class="form-buttons">
-            <button class="primary" onclick="saveActivity()">Save Activity</button>
-            <button class="secondary" onclick="hideActivityForm()">Cancel</button>
+    <div class="section">
+        <div class="topbar">
+            <h2>Daily Itinerary</h2>
+            <button class="primary" onclick="showActivityForm()">+ Add Activity</button>
         </div>
 
+        <div class="panel" id="activityForm">
+
+            <h2 id="activityFormTitle">New Activity</h2>
+            <input type="hidden" id="activityId">
+
+            <label>Date</label>
+            <select id="activityDate"></select>
+
+            <label>Activity name</label>
+            <input id="activityName" placeholder="e.g. Visit the Great Wall">
+
+            <label>Category</label>
+            <select id="activityCategory">
+                <option value="Sightseeing">Sightseeing</option>
+                <option value="Transport">Transport</option>
+                <option value="Accommodation">Accommodation</option>
+                <option value="Food & Drink">Food & Drink</option>
+                <option value="Walking / Hiking">Walking / Hiking</option>
+                <option value="Activity / Tour">Activity / Tour</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Time (optional)</label>
+            <input id="activityTime" type="time">
+
+            <label>Location (optional)</label>
+            <input id="activityLocation" placeholder="Address or location">
+
+            <label>Notes (optional)</label>
+            <textarea id="activityNotes" placeholder="Details, booking information, things to remember..."></textarea>
+
+            <div class="form-buttons">
+                <button class="primary" onclick="saveActivity()">Save Activity</button>
+                <button class="secondary" onclick="hideActivityForm()">Cancel</button>
+            </div>
+        </div>
+
+        <div id="itinerary"></div>
     </div>
 
-    <div id="itinerary"></div>
+    <!-- ACCOMMODATION -->
+
+    <div class="section">
+        <div class="topbar">
+            <h2 class="section-title">🏨 Accommodation</h2>
+            <button class="primary" onclick="showAccommodationForm()">+ Add Stay</button>
+        </div>
+
+        <div class="panel" id="accommodationForm">
+            <h2 id="accommodationFormTitle">New Accommodation</h2>
+            <input type="hidden" id="accommodationId">
+
+            <label>Property name</label>
+            <input id="accommodationName" placeholder="e.g. Riverside Guesthouse">
+
+            <label>Location</label>
+            <input id="accommodationLocation" placeholder="Town, address or area">
+
+            <label>Check-in date</label>
+            <input id="checkin" type="date">
+
+            <label>Check-out date</label>
+            <input id="checkout" type="date">
+
+            <label>Cost</label>
+            <input id="accommodationCost" type="number" min="0" step="0.01" placeholder="Optional">
+
+            <label>Booking reference</label>
+            <input id="accommodationReference" placeholder="Confirmation number">
+
+            <label>Notes (optional)</label>
+            <textarea id="accommodationNotes" placeholder="Contact details, check-in instructions, facilities..."></textarea>
+
+            <div class="form-buttons">
+                <button class="primary" onclick="saveAccommodation()">Save Accommodation</button>
+                <button class="secondary" onclick="hideAccommodationForm()">Cancel</button>
+            </div>
+        </div>
+
+        <div id="accommodationList"></div>
+    </div>
+
+    <!-- BOOKINGS -->
+
+    <div class="section">
+        <div class="topbar">
+            <h2 class="section-title">🎫 Bookings</h2>
+            <button class="primary" onclick="showBookingForm()">+ Add Booking</button>
+        </div>
+
+        <div class="panel" id="bookingForm">
+            <h2 id="bookingFormTitle">New Booking</h2>
+            <input type="hidden" id="bookingId">
+
+            <label>Booking name</label>
+            <input id="bookingName" placeholder="e.g. Train to Huangshan">
+
+            <label>Category</label>
+            <select id="bookingCategory">
+                <option value="Transport">Transport</option>
+                <option value="Tour">Tour</option>
+                <option value="Activity">Activity</option>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Provider / Company (optional)</label>
+            <input id="bookingProvider" placeholder="e.g. China Eastern">
+
+            <label>Date</label>
+            <input id="bookingDate" type="date">
+
+            <label>Time (optional)</label>
+            <input id="bookingTime" type="time">
+
+            <label>Location (optional)</label>
+            <input id="bookingLocation" placeholder="Departure point, venue, etc.">
+
+            <label>Cost</label>
+            <input id="bookingCost" type="number" min="0" step="0.01" placeholder="Optional">
+
+            <label>Booking reference</label>
+            <input id="bookingReference" placeholder="Confirmation number or reference">
+
+            <label>Notes (optional)</label>
+            <textarea id="bookingNotes" placeholder="Details, instructions, baggage allowance, cancellation terms..."></textarea>
+
+            <div class="form-buttons">
+                <button class="primary" onclick="saveBooking()">Save Booking</button>
+                <button class="secondary" onclick="hideBookingForm()">Cancel</button>
+            </div>
+        </div>
+
+        <div id="bookingList"></div>
+    </div>
 
 </div>
 
@@ -318,6 +421,16 @@ function formatDate(date) {
     );
 }
 
+function money(value) {
+    if (value === "" || value === null || value === undefined) return "";
+    return Number(value).toLocaleString("en-AU", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// TRIPS
+
 function showTripForm() {
     document.getElementById("tripForm").style.display = "block";
 }
@@ -347,7 +460,9 @@ function saveTrip() {
     trips.push({
         id: Date.now(),
         name, destination, start, end, budget, currency,
-        activities: []
+        activities: [],
+        accommodations: [],
+        bookings: []
     });
 
     saveData();
@@ -361,7 +476,7 @@ function saveTrip() {
 }
 
 function deleteTrip(id) {
-    if (!confirm("Delete this entire trip and its itinerary?")) return;
+    if (!confirm("Delete this entire trip and all its information?")) return;
 
     trips = trips.filter(t => t.id !== id);
     saveData();
@@ -401,7 +516,12 @@ function openTrip(id) {
     let trip = getCurrentTrip();
     if (!trip) return;
 
+    // Add new data fields to older trips without affecting existing information.
     if (!trip.activities) trip.activities = [];
+    if (!trip.accommodations) trip.accommodations = [];
+    if (!trip.bookings) trip.bookings = [];
+
+    saveData();
 
     document.getElementById("homeScreen").style.display = "none";
     document.getElementById("tripScreen").style.display = "block";
@@ -414,10 +534,16 @@ function goHome() {
     currentTripId = null;
     document.getElementById("tripScreen").style.display = "none";
     document.getElementById("homeScreen").style.display = "block";
+
     hideActivityForm();
+    hideAccommodationForm();
+    hideBookingForm();
+
     renderTrips();
     window.scrollTo(0,0);
 }
+
+// ITINERARY
 
 function getDays(trip) {
     let days = [];
@@ -486,6 +612,9 @@ function renderTrip() {
             </div>
         </div>`;
     }).join("");
+
+    renderAccommodations();
+    renderBookings();
 }
 
 function showActivityForm() {
@@ -569,6 +698,242 @@ function deleteActivity(id) {
 
     saveData();
     renderTrip();
+}
+
+// ACCOMMODATION
+
+function showAccommodationForm() {
+    document.getElementById("accommodationForm").style.display = "block";
+    document.getElementById("accommodationFormTitle").textContent = "New Accommodation";
+    document.getElementById("accommodationId").value = "";
+
+    ["accommodationName","accommodationLocation","checkin","checkout",
+     "accommodationCost","accommodationReference","accommodationNotes"]
+        .forEach(id => document.getElementById(id).value = "");
+
+    window.scrollTo(0,document.getElementById("accommodationForm").offsetTop);
+}
+
+function hideAccommodationForm() {
+    document.getElementById("accommodationForm").style.display = "none";
+}
+
+function saveAccommodation() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    let name = document.getElementById("accommodationName").value.trim();
+    let checkin = document.getElementById("checkin").value;
+    let checkout = document.getElementById("checkout").value;
+    let id = document.getElementById("accommodationId").value;
+
+    if (!name || !checkin || !checkout) {
+        alert("Please enter the property name and check-in/check-out dates.");
+        return;
+    }
+
+    if (checkout <= checkin) {
+        alert("Check-out must be after check-in.");
+        return;
+    }
+
+    let accommodation = {
+        id: id ? Number(id) : Date.now(),
+        name,
+        location: document.getElementById("accommodationLocation").value.trim(),
+        checkin,
+        checkout,
+        cost: document.getElementById("accommodationCost").value,
+        reference: document.getElementById("accommodationReference").value.trim(),
+        notes: document.getElementById("accommodationNotes").value.trim()
+    };
+
+    if (id) {
+        trip.accommodations = trip.accommodations.map(a =>
+            a.id === Number(id) ? accommodation : a
+        );
+    } else {
+        trip.accommodations.push(accommodation);
+    }
+
+    saveData();
+    hideAccommodationForm();
+    renderAccommodations();
+}
+
+function renderAccommodations() {
+    let trip = getCurrentTrip();
+    let container = document.getElementById("accommodationList");
+
+    let stays = [...(trip.accommodations || [])]
+        .sort((a,b) => a.checkin.localeCompare(b.checkin));
+
+    if (!stays.length) {
+        container.innerHTML = `<div class="empty">No accommodation added yet.</div>`;
+        return;
+    }
+
+    container.innerHTML = stays.map(a => `
+        <div class="record">
+            <h4>${escapeHTML(a.name)}</h4>
+            <p>📍 ${escapeHTML(a.location)}</p>
+            <p>📅 ${formatDate(a.checkin)} – ${formatDate(a.checkout)}</p>
+            ${a.cost !== "" ? `<p>💰 ${escapeHTML(trip.currency)} ${money(a.cost)}</p>` : ""}
+            ${a.reference ? `<p>🔖 Reference: ${escapeHTML(a.reference)}</p>` : ""}
+            ${a.notes ? `<p>${escapeHTML(a.notes).replace(/\n/g,"<br>")}</p>` : ""}
+            <div class="activity-actions">
+                <button class="secondary small" onclick="editAccommodation(${a.id})">Edit</button>
+                <button class="danger small" onclick="deleteAccommodation(${a.id})">Delete</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function editAccommodation(id) {
+    let trip = getCurrentTrip();
+    let a = trip.accommodations.find(a => a.id === id);
+    if (!a) return;
+
+    showAccommodationForm();
+
+    document.getElementById("accommodationFormTitle").textContent = "Edit Accommodation";
+    document.getElementById("accommodationId").value = a.id;
+    document.getElementById("accommodationName").value = a.name;
+    document.getElementById("accommodationLocation").value = a.location || "";
+    document.getElementById("checkin").value = a.checkin;
+    document.getElementById("checkout").value = a.checkout;
+    document.getElementById("accommodationCost").value = a.cost || "";
+    document.getElementById("accommodationReference").value = a.reference || "";
+    document.getElementById("accommodationNotes").value = a.notes || "";
+}
+
+function deleteAccommodation(id) {
+    if (!confirm("Delete this accommodation entry?")) return;
+
+    let trip = getCurrentTrip();
+    trip.accommodations = trip.accommodations.filter(a => a.id !== id);
+
+    saveData();
+    renderAccommodations();
+}
+
+// BOOKINGS
+
+function showBookingForm() {
+    document.getElementById("bookingForm").style.display = "block";
+    document.getElementById("bookingFormTitle").textContent = "New Booking";
+    document.getElementById("bookingId").value = "";
+
+    ["bookingName","bookingProvider","bookingDate","bookingTime",
+     "bookingLocation","bookingCost","bookingReference","bookingNotes"]
+        .forEach(id => document.getElementById(id).value = "");
+
+    window.scrollTo(0,document.getElementById("bookingForm").offsetTop);
+}
+
+function hideBookingForm() {
+    document.getElementById("bookingForm").style.display = "none";
+}
+
+function saveBooking() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    let name = document.getElementById("bookingName").value.trim();
+    let date = document.getElementById("bookingDate").value;
+    let id = document.getElementById("bookingId").value;
+
+    if (!name || !date) {
+        alert("Please enter a booking name and date.");
+        return;
+    }
+
+    let booking = {
+        id: id ? Number(id) : Date.now(),
+        name,
+        category: document.getElementById("bookingCategory").value,
+        provider: document.getElementById("bookingProvider").value.trim(),
+        date,
+        time: document.getElementById("bookingTime").value,
+        location: document.getElementById("bookingLocation").value.trim(),
+        cost: document.getElementById("bookingCost").value,
+        reference: document.getElementById("bookingReference").value.trim(),
+        notes: document.getElementById("bookingNotes").value.trim()
+    };
+
+    if (id) {
+        trip.bookings = trip.bookings.map(b =>
+            b.id === Number(id) ? booking : b
+        );
+    } else {
+        trip.bookings.push(booking);
+    }
+
+    saveData();
+    hideBookingForm();
+    renderBookings();
+}
+
+function renderBookings() {
+    let trip = getCurrentTrip();
+    let container = document.getElementById("bookingList");
+
+    let bookings = [...(trip.bookings || [])]
+        .sort((a,b) => {
+            let dateCompare = a.date.localeCompare(b.date);
+            return dateCompare || (a.time || "").localeCompare(b.time || "");
+        });
+
+    if (!bookings.length) {
+        container.innerHTML = `<div class="empty">No bookings added yet.</div>`;
+        return;
+    }
+
+    container.innerHTML = bookings.map(b => `
+        <div class="record">
+            <p>${escapeHTML(b.category)}${b.provider ? " · " + escapeHTML(b.provider) : ""}</p>
+            <h4>${escapeHTML(b.name)}</h4>
+            <p>📅 ${formatDate(b.date)}${b.time ? " · " + escapeHTML(b.time) : ""}</p>
+            ${b.location ? `<p>📍 ${escapeHTML(b.location)}</p>` : ""}
+            ${b.cost !== "" ? `<p>💰 ${escapeHTML(trip.currency)} ${money(b.cost)}</p>` : ""}
+            ${b.reference ? `<p>🔖 Reference: ${escapeHTML(b.reference)}</p>` : ""}
+            ${b.notes ? `<p>${escapeHTML(b.notes).replace(/\n/g,"<br>")}</p>` : ""}
+            <div class="activity-actions">
+                <button class="secondary small" onclick="editBooking(${b.id})">Edit</button>
+                <button class="danger small" onclick="deleteBooking(${b.id})">Delete</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function editBooking(id) {
+    let trip = getCurrentTrip();
+    let b = trip.bookings.find(b => b.id === id);
+    if (!b) return;
+
+    showBookingForm();
+
+    document.getElementById("bookingFormTitle").textContent = "Edit Booking";
+    document.getElementById("bookingId").value = b.id;
+    document.getElementById("bookingName").value = b.name;
+    document.getElementById("bookingCategory").value = b.category;
+    document.getElementById("bookingProvider").value = b.provider || "";
+    document.getElementById("bookingDate").value = b.date;
+    document.getElementById("bookingTime").value = b.time || "";
+    document.getElementById("bookingLocation").value = b.location || "";
+    document.getElementById("bookingCost").value = b.cost || "";
+    document.getElementById("bookingReference").value = b.reference || "";
+    document.getElementById("bookingNotes").value = b.notes || "";
+}
+
+function deleteBooking(id) {
+    if (!confirm("Delete this booking?")) return;
+
+    let trip = getCurrentTrip();
+    trip.bookings = trip.bookings.filter(b => b.id !== id);
+
+    saveData();
+    renderBookings();
 }
 
 renderTrips();
