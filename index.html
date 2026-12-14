@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173d35">
+<title>Travel Planner</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f5f1;
+    color: #263b35;
+}
+
+header {
+    background: #173d35;
+    color: white;
+    padding: 30px 22px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #d1ded8;
+}
+
+main {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+h2 { font-size: 21px; }
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add {
+    background: #28765d;
+    color: white;
+}
+
+.add:hover { background: #1d5d49; }
+
+.trip {
+    background: white;
+    padding: 22px;
+    border-radius: 11px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px #0000000b;
+    border-left: 5px solid #28765d;
+}
+
+.trip h3 {
+    margin: 0 0 9px;
+    font-size: 20px;
+}
+
+.trip p {
+    margin: 7px 0;
+    color: #64736c;
+    font-size: 14px;
+}
+
+.trip-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 9px;
+}
+
+.secondary {
+    background: #e9eee9;
+    color: #263b35;
+}
+
+.delete {
+    background: #f9e9e7;
+    color: #a13d35;
+}
+
+.empty {
+    background: white;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 11px;
+    color: #718078;
+}
+
+#form {
+    display: none;
+    background: white;
+    padding: 24px;
+    border-radius: 11px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+label {
+    display: block;
+    margin: 15px 0 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ddd7;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #87938c;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✈ Travel Planner</h1>
+    <p>Your trips, plans and adventures in one place.</p>
+</header>
+
+<main>
+
+    <div class="topbar">
+        <h2>My Trips</h2>
+        <button class="add" onclick="showForm()">+ Add Trip</button>
+    </div>
+
+    <div id="form">
+        <h2>New Trip</h2>
+
+        <label>Trip name</label>
+        <input id="name" placeholder="e.g. China Adventure">
+
+        <label>Destinations</label>
+        <input id="destination" placeholder="e.g. Shanghai, Huangshan, Wuyuan">
+
+        <label>Departure date</label>
+        <input id="start" type="date">
+
+        <label>Return date</label>
+        <input id="end" type="date">
+
+        <label>Budget</label>
+        <input id="budget" type="number" min="0" placeholder="e.g. 2500">
+
+        <label>Budget currency</label>
+        <select id="currency">
+            <option value="AUD">AUD – Australian Dollar</option>
+            <option value="USD">USD – US Dollar</option>
+            <option value="GBP">GBP – British Pound</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="CNY">CNY – Chinese Yuan</option>
+            <option value="INR">INR – Indian Rupee</option>
+            <option value="THB">THB – Thai Baht</option>
+        </select>
+
+        <div class="form-buttons">
+            <button class="add" onclick="saveTrip()">Save Trip</button>
+            <button class="secondary" onclick="hideForm()">Cancel</button>
+        </div>
+    </div>
+
+    <div id="trips"></div>
+
+</main>
+
+<footer>
+    Travel Planner · Your personal travel companion
+</footer>
+
+<script>
+
+let trips = JSON.parse(localStorage.getItem("travelTrips") || "[]");
+
+function saveData() {
+    localStorage.setItem("travelTrips", JSON.stringify(trips));
+}
+
+function showForm() {
+    document.getElementById("form").style.display = "block";
+    document.getElementById("name").focus();
+}
+
+function hideForm() {
+    document.getElementById("form").style.display = "none";
+}
+
+function saveTrip() {
+    const name = document.getElementById("name").value.trim();
+    const destination = document.getElementById("destination").value.trim();
+    const start = document.getElementById("start").value;
+    const end = document.getElementById("end").value;
+    const budget = document.getElementById("budget").value;
+    const currency = document.getElementById("currency").value;
+
+    if (!name || !destination || !start || !end) {
+        alert("Please enter a trip name, destination and both dates.");
+        return;
+    }
+
+    if (end < start) {
+        alert("Return date cannot be before departure date.");
+        return;
+    }
+
+    trips.push({
+        id: Date.now(),
+        name,
+        destination,
+        start,
+        end,
+        budget,
+        currency
+    });
+
+    saveData();
+    hideForm();
+
+    document.getElementById("name").value = "";
+    document.getElementById("destination").value = "";
+    document.getElementById("start").value = "";
+    document.getElementById("end").value = "";
+    document.getElementById("budget").value = "";
+
+    renderTrips();
+}
+
+function deleteTrip(id) {
+    if (!confirm("Delete this trip?")) return;
+
+    trips = trips.filter(trip => trip.id !== id);
+    saveData();
+    renderTrips();
+}
+
+function formatDate(date) {
+    if (!date) return "";
+    return new Date(date + "T12:00:00").toLocaleDateString(
+        "en-AU",
+        { day: "numeric", month: "short", year: "numeric" }
+    );
+}
+
+function renderTrips() {
+    const container = document.getElementById("trips");
+
+    if (trips.length === 0) {
+        container.innerHTML = `
+            <div class="empty">
+                <div style="font-size:38px">🌏</div>
+                <h3>No trips planned yet</h3>
+                <p>Start planning your next adventure!</p>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = trips.map(trip => `
+        <div class="trip">
+            <h3>${escapeHTML(trip.name)}</h3>
+            <p>📍 ${escapeHTML(trip.destination)}</p>
+            <p>📅 ${formatDate(trip.start)} – ${formatDate(trip.end)}</p>
+            <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " +
+                Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
+            <div class="trip-actions">
+                <button class="delete" onclick="deleteTrip(${trip.id})">
+                    Delete
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+renderTrips();
+
+</script>
+</body>
+</html>
