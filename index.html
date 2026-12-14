@@ -998,7 +998,7 @@ function renderTrip() {
 
     let days = getDays(trip);
 
-   document.getElementById("tripOverview").innerHTML = `
+    document.getElementById("tripOverview").innerHTML = `
         <div class="trip-header">
             <h2>${escapeHTML(trip.name)}</h2>
             <p>📍 ${escapeHTML(trip.destination)}</p>
@@ -1006,11 +1006,6 @@ function renderTrip() {
             <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " + Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
             <p>🗓 ${days.length} days</p>
             <button class="secondary" onclick="showTripEditForm()">✏ Edit Trip Details</button>
-        </div>`;
-            <p>📍 ${escapeHTML(trip.destination)}</p>
-            <p>📅 ${formatDate(trip.start)} – ${formatDate(trip.end)}</p>
-            <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " + Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
-            <p>🗓 ${days.length} days</p>
         </div>`;
 
     let previousActivityDate = document.getElementById("activityDate").value;
