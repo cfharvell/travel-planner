@@ -26,7 +26,7 @@ header h1 { margin: 0; font-size: 26px; }
 header p { margin: 7px 0 0; color: #cbdad3; }
 
 main {
-    max-width: 850px;
+    max-width: 1200px;
     margin: 25px auto;
     padding: 0 16px;
 }
@@ -85,7 +85,8 @@ h2 { font-size: 21px; }
     margin-bottom: 20px;
 }
 
-#tripForm, #activityForm, #accommodationForm, #bookingForm {
+#tripForm, #activityForm, #travelForm,
+#accommodationForm, #bookingForm {
     display: none;
 }
 
@@ -132,45 +133,187 @@ textarea { min-height: 80px; resize: vertical; }
     padding-bottom: 10px;
 }
 
-.day {
+/* ITINERARY TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
     background: white;
     border-radius: 10px;
-    margin-bottom: 16px;
+    box-shadow: 0 2px 8px #00000009;
+}
+
+.itinerary-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.itinerary-table th {
+    background: #e9eee9;
+    color: #40564c;
+    font-size: 12px;
+    text-align: left;
+    padding: 13px 9px;
+    border-bottom: 1px solid #dce3dd;
+}
+
+.itinerary-table td {
+    padding: 10px 9px;
+    border-bottom: 1px solid #edf0ed;
+    vertical-align: top;
+    font-size: 13px;
+}
+
+.itinerary-table tr:last-child td {
+    border-bottom: none;
+}
+
+.itinerary-table tr:hover td {
+    background: #fafbf9;
+}
+
+.date-cell {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.date-cell span {
+    display: block;
+    font-size: 11px;
+    color: #87938c;
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+.summary-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 5px 6px;
+    margin: 0 0 4px;
+    border-radius: 5px;
+    background: #f0f5f0;
+    color: #28765d;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.summary-button:hover {
+    background: #e0ebe2;
+}
+
+.summary-button.travel-item {
+    background: #edf2fa;
+    color: #42618b;
+}
+
+.summary-button.accommodation-item {
+    background: #f7f0e4;
+    color: #88682e;
+}
+
+.summary-button.place-item {
+    background: #e9f0ed;
+    color: #263b35;
+    font-weight: bold;
+}
+
+.more-button {
+    background: transparent;
+    color: #718078;
+    font-size: 11px;
+    padding: 3px 5px;
+    font-weight: bold;
+}
+
+.add-cell-button {
+    background: transparent;
+    color: #9aa49e;
+    font-size: 11px;
+    padding: 4px 5px;
+    font-weight: normal;
+}
+
+.add-cell-button:hover {
+    color: #28765d;
+}
+
+.empty-cell {
+    color: #c0c8c2;
+    font-size: 12px;
+}
+
+/* MOBILE DAILY CARDS */
+
+.mobile-days { display: none; }
+
+.mobile-day {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 14px;
     overflow: hidden;
     box-shadow: 0 2px 8px #00000009;
 }
 
-.day-heading {
+.mobile-day-heading {
     background: #e9eee9;
-    padding: 15px 18px;
+    padding: 13px 16px;
+    font-weight: bold;
 }
 
-.day-heading h3 { margin: 0; font-size: 16px; }
-.day-heading p { margin: 5px 0 0; font-size: 13px; color: #718078; }
+.mobile-day-heading span {
+    display: block;
+    font-size: 12px;
+    color: #718078;
+    margin-top: 4px;
+    font-weight: normal;
+}
 
-.day-content { padding: 15px 18px; }
+.mobile-day-content {
+    padding: 12px 16px;
+}
 
-.activity, .record {
+.mobile-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f2ef;
+}
+
+.mobile-row:last-child { border-bottom: none; }
+
+.mobile-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #718078;
+}
+
+.mobile-items {
+    min-width: 0;
+}
+
+.record {
     border-left: 3px solid #28765d;
     padding: 10px 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     background: #f8faf7;
 }
 
-.accommodation-record {
-    border-left-color: #b58a42;
-}
-
-.activity h4, .record h4 {
+.record h4 {
     margin: 3px 0 7px;
     font-size: 15px;
 }
 
-.activity p, .record p {
+.record p {
     margin: 5px 0;
     font-size: 13px;
     color: #68776f;
 }
+
+.accommodation-record { border-left-color: #b58a42; }
 
 .activity-actions {
     display: flex;
@@ -183,13 +326,44 @@ textarea { min-height: 80px; resize: vertical; }
     font-size: 12px;
 }
 
-.day-empty {
-    color: #9aa49e;
-    font-size: 13px;
-    padding: 8px 0 14px;
+.back { margin-bottom: 15px; }
+
+/* DETAILS WINDOW */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: #00000066;
+    padding: 20px;
+    overflow-y: auto;
 }
 
-.back { margin-bottom: 15px; }
+.modal-content {
+    background: white;
+    max-width: 550px;
+    margin: 7vh auto;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000025;
+}
+
+.modal-content h2 { margin-top: 0; }
+
+.modal-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #586960;
+    overflow-wrap: anywhere;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
 
 footer {
     text-align: center;
@@ -198,10 +372,15 @@ footer {
     padding: 25px;
 }
 
+@media (max-width: 750px) {
+    .table-wrapper { display: none; }
+    .mobile-days { display: block; }
+}
+
 @media (max-width: 550px) {
     .topbar { align-items: flex-start; }
     .topbar button { padding: 9px 10px; }
-    .trip-actions { flex-wrap: wrap; }
+    .mobile-row { grid-template-columns: 85px 1fr; }
 }
 </style>
 </head>
@@ -278,8 +457,8 @@ footer {
         <div class="topbar">
             <h2>Daily Itinerary</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary" onclick="showTravelForm()">+ Travel</button>
                 <button class="primary" onclick="showActivityForm()">+ Activity</button>
-                <button class="primary" onclick="showAccommodationForm()">+ Stay</button>
             </div>
         </div>
 
@@ -293,13 +472,19 @@ footer {
             <label>Date</label>
             <select id="activityDate"></select>
 
+            <label>Time of day</label>
+            <select id="activityPeriod">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+            </select>
+
             <label>Activity name</label>
             <input id="activityName" placeholder="e.g. Temple visit">
 
             <label>Category</label>
             <select id="activityCategory">
                 <option value="Sightseeing">Sightseeing</option>
-                <option value="Transport">Transport</option>
                 <option value="Food & Drink">Food & Drink</option>
                 <option value="Walking / Hiking">Walking / Hiking</option>
                 <option value="Activity / Tour">Activity / Tour</option>
@@ -318,6 +503,58 @@ footer {
             <div class="form-buttons">
                 <button class="primary" onclick="saveActivity()">Save Activity</button>
                 <button class="secondary" onclick="hideActivityForm()">Cancel</button>
+            </div>
+        </div>
+
+        <!-- TRAVEL FORM -->
+
+        <div class="panel" id="travelForm">
+
+            <h2 id="travelFormTitle">New Travel Entry</h2>
+            <input type="hidden" id="travelId">
+
+            <label>Date</label>
+            <select id="travelDate"></select>
+
+            <label>Transport type</label>
+            <select id="travelType">
+                <option value="Flight">Flight</option>
+                <option value="Train">Train</option>
+                <option value="Bus">Bus</option>
+                <option value="Car">Car</option>
+                <option value="Ferry / Boat">Ferry / Boat</option>
+                <option value="Taxi / Transfer">Taxi / Transfer</option>
+                <option value="Walking">Walking</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Summary</label>
+            <input id="travelName" placeholder="e.g. Train to Chiang Mai">
+
+            <label>Departure time (optional)</label>
+            <input id="travelTime" type="time">
+
+            <label>From (optional)</label>
+            <input id="travelFrom" placeholder="Starting point">
+
+            <label>To (optional)</label>
+            <input id="travelTo" placeholder="Destination">
+
+            <label>Provider / Company (optional)</label>
+            <input id="travelProvider" placeholder="e.g. China Eastern">
+
+            <label>Booking reference (optional)</label>
+            <input id="travelReference" placeholder="Confirmation number">
+
+            <label>Cost (optional)</label>
+            <input id="travelCost" type="number" min="0" step="0.01">
+
+            <label>Notes (optional)</label>
+            <textarea id="travelNotes" placeholder="Details, instructions..."></textarea>
+
+            <div class="form-buttons">
+                <button class="primary" onclick="saveTravel()">Save Travel</button>
+                <button class="secondary" onclick="hideTravelForm()">Cancel</button>
             </div>
         </div>
 
@@ -355,7 +592,26 @@ footer {
             </div>
         </div>
 
-        <div id="itinerary"></div>
+        <!-- TABLE AND MOBILE VIEW -->
+
+        <div class="table-wrapper">
+            <table class="itinerary-table">
+                <thead>
+                    <tr>
+                        <th style="width:11%">Date</th>
+                        <th style="width:14%">Place</th>
+                        <th style="width:13%">Travel</th>
+                        <th style="width:15%">Morning</th>
+                        <th style="width:15%">Afternoon</th>
+                        <th style="width:15%">Evening</th>
+                        <th style="width:17%">Accommodation</th>
+                    </tr>
+                </thead>
+                <tbody id="itineraryTable"></tbody>
+            </table>
+        </div>
+
+        <div class="mobile-days" id="mobileItinerary"></div>
 
     </div>
 
@@ -420,6 +676,15 @@ footer {
 
 </main>
 
+<!-- DETAILS MODAL -->
+
+<div class="modal" id="detailsModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <div id="modalContent"></div>
+        <div class="modal-actions" id="modalActions"></div>
+    </div>
+</div>
+
 <footer>Travel Planner · Your personal travel companion</footer>
 
 <script>
@@ -447,6 +712,14 @@ function formatDate(date) {
     return new Date(date + "T12:00:00").toLocaleDateString(
         "en-AU",
         { weekday:"short", day:"numeric", month:"short", year:"numeric" }
+    );
+}
+
+function shortDate(date) {
+    if (!date) return "";
+    return new Date(date + "T12:00:00").toLocaleDateString(
+        "en-AU",
+        { day:"numeric", month:"short" }
     );
 }
 
@@ -489,7 +762,9 @@ function saveTrip() {
     trips.push({
         id: Date.now(),
         name, destination, start, end, budget, currency,
+        dailyPlaces: {},
         activities: [],
+        travel: [],
         accommodations: [],
         bookings: []
     });
@@ -545,7 +820,9 @@ function openTrip(id) {
     let trip = getCurrentTrip();
     if (!trip) return;
 
+    if (!trip.dailyPlaces) trip.dailyPlaces = {};
     if (!trip.activities) trip.activities = [];
+    if (!trip.travel) trip.travel = [];
     if (!trip.accommodations) trip.accommodations = [];
     if (!trip.bookings) trip.bookings = [];
 
@@ -565,6 +842,7 @@ function goHome() {
     document.getElementById("homeScreen").style.display = "block";
 
     hideActivityForm();
+    hideTravelForm();
     hideAccommodationForm();
     hideBookingForm();
 
@@ -572,7 +850,7 @@ function goHome() {
     window.scrollTo(0,0);
 }
 
-// DAILY ITINERARY
+// DATES AND DAILY ITINERARY
 
 function getDays(trip) {
     let days = [];
@@ -580,7 +858,9 @@ function getDays(trip) {
     let end = new Date(trip.end + "T12:00:00");
 
     while (current <= end && days.length < 366) {
-        days.push(current.toISOString().slice(0,10));
+        days.push(current.getFullYear() + "-" +
+            String(current.getMonth()+1).padStart(2,"0") + "-" +
+            String(current.getDate()).padStart(2,"0"));
         current.setDate(current.getDate() + 1);
     }
 
@@ -602,79 +882,241 @@ function renderTrip() {
             <p>🗓 ${days.length} days</p>
         </div>`;
 
-    let select = document.getElementById("activityDate");
-    let previousDate = select.value;
+    let previousActivityDate = document.getElementById("activityDate").value;
+    let previousTravelDate = document.getElementById("travelDate").value;
 
-    select.innerHTML = days.map((d,i) =>
+    let options = days.map((d,i) =>
         `<option value="${d}">Day ${i+1} – ${formatDate(d)}</option>`
     ).join("");
 
-    if (days.includes(previousDate)) select.value = previousDate;
+    document.getElementById("activityDate").innerHTML = options;
+    document.getElementById("travelDate").innerHTML = options;
 
-    let container = document.getElementById("itinerary");
+    if (days.includes(previousActivityDate)) {
+        document.getElementById("activityDate").value = previousActivityDate;
+    }
+
+    if (days.includes(previousTravelDate)) {
+        document.getElementById("travelDate").value = previousTravelDate;
+    }
+
+    renderItineraryTable(days, trip);
+    renderMobileItinerary(days, trip);
+    renderBookings();
+}
+
+// TABLE HELPERS
+
+function summaryButtons(items, type) {
+    if (!items.length) {
+        return `<span class="empty-cell">—</span>`;
+    }
+
+    let visible = items.slice(0,1).map(item => `
+        <button class="summary-button ${type}-item"
+            onclick="showDetails('${type}',${item.id})">
+            ${escapeHTML(item.name)}
+        </button>
+    `).join("");
+
+    if (items.length > 1) {
+        visible += `
+            <button class="more-button"
+                onclick="showDayItems('${type}','${items[0].date || ""}')">
+                +${items.length-1} more
+            </button>`;
+    }
+
+    return visible;
+}
+
+function placeButton(place, date) {
+    if (!place) {
+        return `<button class="add-cell-button"
+            onclick="editPlace('${date}')">+ Add place</button>`;
+    }
+
+    return `<button class="summary-button place-item"
+        onclick="editPlace('${date}')">${escapeHTML(place)}</button>`;
+}
+
+function renderItineraryTable(days, trip) {
+    let container = document.getElementById("itineraryTable");
 
     container.innerHTML = days.map((date,i) => {
 
-        let activities = (trip.activities || [])
-            .filter(a => a.date === date)
-            .sort((a,b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+        let activities = trip.activities.filter(a => a.date === date);
+        let travel = trip.travel.filter(t => t.date === date);
 
-        // Accommodation appears on every night from check-in up to checkout.
-        let stays = (trip.accommodations || [])
-            .filter(a => a.checkin <= date && a.checkout > date);
+        let morning = activities.filter(a => a.period === "Morning");
+        let afternoon = activities.filter(a => a.period === "Afternoon");
+        let evening = activities.filter(a => a.period === "Evening");
+
+        let stays = trip.accommodations.filter(a =>
+            a.checkin <= date && a.checkout > date
+        );
 
         return `
-        <div class="day">
+        <tr>
+            <td class="date-cell">
+                ${shortDate(date)}
+                <span>Day ${i+1}</span>
+            </td>
 
-            <div class="day-heading">
-                <h3>Day ${i+1} – ${formatDate(date)}</h3>
-                <p>${activities.length} ${activities.length === 1 ? "activity" : "activities"}${stays.length ? " · " + stays.length + " accommodation" : ""}</p>
+            <td>
+                ${placeButton(trip.dailyPlaces[date],date)}
+            </td>
+
+            <td>
+                ${summaryButtons(travel,"travel")}
+                <button class="add-cell-button"
+                    onclick="showTravelForm('${date}')">+ Add</button>
+            </td>
+
+            <td>
+                ${summaryButtons(morning,"activity")}
+                <button class="add-cell-button"
+                    onclick="showActivityForm('${date}','Morning')">+ Add</button>
+            </td>
+
+            <td>
+                ${summaryButtons(afternoon,"activity")}
+                <button class="add-cell-button"
+                    onclick="showActivityForm('${date}','Afternoon')">+ Add</button>
+            </td>
+
+            <td>
+                ${summaryButtons(evening,"activity")}
+                <button class="add-cell-button"
+                    onclick="showActivityForm('${date}','Evening')">+ Add</button>
+            </td>
+
+            <td>
+                ${summaryButtons(stays,"accommodation")}
+                <button class="add-cell-button"
+                    onclick="showAccommodationForm('${date}')">+ Add</button>
+            </td>
+        </tr>`;
+    }).join("");
+}
+
+function renderMobileItinerary(days, trip) {
+    let container = document.getElementById("mobileItinerary");
+
+    container.innerHTML = days.map((date,i) => {
+
+        let activities = trip.activities.filter(a => a.date === date);
+        let travel = trip.travel.filter(t => t.date === date);
+
+        let morning = activities.filter(a => a.period === "Morning");
+        let afternoon = activities.filter(a => a.period === "Afternoon");
+        let evening = activities.filter(a => a.period === "Evening");
+
+        let stays = trip.accommodations.filter(a =>
+            a.checkin <= date && a.checkout > date
+        );
+
+        function mobileItems(items,type) {
+            if (!items.length) return `<span class="empty-cell">—</span>`;
+
+            return items.map(item => `
+                <button class="summary-button ${type}-item"
+                    onclick="showDetails('${type}',${item.id})">
+                    ${escapeHTML(item.name)}
+                </button>
+            `).join("");
+        }
+
+        return `
+        <div class="mobile-day">
+            <div class="mobile-day-heading">
+                Day ${i+1} – ${formatDate(date)}
             </div>
 
-            <div class="day-content">
+            <div class="mobile-day-content">
 
-                ${activities.length ? activities.map(a => `
-                    <div class="activity">
-                        <p>${a.time ? "🕒 " + escapeHTML(a.time) + " · " : ""}${escapeHTML(a.category)}</p>
-                        <h4>${escapeHTML(a.name)}</h4>
-                        ${a.location ? `<p>📍 ${escapeHTML(a.location)}</p>` : ""}
-                        ${a.notes ? `<p>${escapeHTML(a.notes).replace(/\n/g,"<br>")}</p>` : ""}
-                        <div class="activity-actions">
-                            <button class="secondary small" onclick="editActivity(${a.id})">Edit</button>
-                            <button class="danger small" onclick="deleteActivity(${a.id})">Delete</button>
-                        </div>
+                <div class="mobile-row">
+                    <div class="mobile-label">Place</div>
+                    <div class="mobile-items">
+                        ${placeButton(trip.dailyPlaces[date],date)}
                     </div>
-                `).join("") : `<div class="day-empty">Nothing planned yet.</div>`}
+                </div>
 
-                ${stays.map(a => `
-                    <div class="activity accommodation-record">
-                        <p>🏨 ACCOMMODATION</p>
-                        <h4>${escapeHTML(a.name)}</h4>
-                        ${a.location ? `<p>📍 ${escapeHTML(a.location)}</p>` : ""}
-                        <p>Check-in: ${formatDate(a.checkin)}</p>
-                        <p>Check-out: ${formatDate(a.checkout)}</p>
-                        ${a.cost !== "" ? `<p>💰 ${escapeHTML(trip.currency)} ${money(a.cost)}</p>` : ""}
-                        ${a.reference ? `<p>🔖 Reference: ${escapeHTML(a.reference)}</p>` : ""}
-                        ${a.notes ? `<p>${escapeHTML(a.notes).replace(/\n/g,"<br>")}</p>` : ""}
-                        <div class="activity-actions">
-                            <button class="secondary small" onclick="editAccommodation(${a.id})">Edit</button>
-                            <button class="danger small" onclick="deleteAccommodation(${a.id})">Delete</button>
-                        </div>
+                <div class="mobile-row">
+                    <div class="mobile-label">Travel</div>
+                    <div class="mobile-items">
+                        ${mobileItems(travel,"travel")}
+                        <button class="add-cell-button"
+                            onclick="showTravelForm('${date}')">+ Add travel</button>
                     </div>
-                `).join("")}
+                </div>
 
-                <button class="secondary small" onclick="addActivityToDate('${date}')">+ Add activity to this day</button>
+                <div class="mobile-row">
+                    <div class="mobile-label">Morning</div>
+                    <div class="mobile-items">
+                        ${mobileItems(morning,"activity")}
+                        <button class="add-cell-button"
+                            onclick="showActivityForm('${date}','Morning')">+ Add</button>
+                    </div>
+                </div>
+
+                <div class="mobile-row">
+                    <div class="mobile-label">Afternoon</div>
+                    <div class="mobile-items">
+                        ${mobileItems(afternoon,"activity")}
+                        <button class="add-cell-button"
+                            onclick="showActivityForm('${date}','Afternoon')">+ Add</button>
+                    </div>
+                </div>
+
+                <div class="mobile-row">
+                    <div class="mobile-label">Evening</div>
+                    <div class="mobile-items">
+                        ${mobileItems(evening,"activity")}
+                        <button class="add-cell-button"
+                            onclick="showActivityForm('${date}','Evening')">+ Add</button>
+                    </div>
+                </div>
+
+                <div class="mobile-row">
+                    <div class="mobile-label">Accommodation</div>
+                    <div class="mobile-items">
+                        ${mobileItems(stays,"accommodation")}
+                        <button class="add-cell-button"
+                            onclick="showAccommodationForm('${date}')">+ Add stay</button>
+                    </div>
+                </div>
 
             </div>
         </div>`;
     }).join("");
+}
 
-    renderBookings();
+// PLACE
+
+function editPlace(date) {
+    let trip = getCurrentTrip();
+    let current = trip.dailyPlaces[date] || "";
+
+    let place = prompt("Where is the main focus of this day?",current);
+
+    if (place === null) return;
+
+    place = place.trim();
+
+    if (place) {
+        trip.dailyPlaces[date] = place;
+    } else {
+        delete trip.dailyPlaces[date];
+    }
+
+    saveData();
+    renderTrip();
 }
 
 // ACTIVITIES
 
-function showActivityForm() {
+function showActivityForm(date="",period="Morning") {
     document.getElementById("activityForm").style.display = "block";
     document.getElementById("activityFormTitle").textContent = "New Activity";
     document.getElementById("activityId").value = "";
@@ -682,13 +1124,11 @@ function showActivityForm() {
     document.getElementById("activityTime").value = "";
     document.getElementById("activityLocation").value = "";
     document.getElementById("activityNotes").value = "";
+    document.getElementById("activityPeriod").value = period;
 
-    window.scrollTo(0,document.getElementById("activityForm").offsetTop);
-}
+    if (date) document.getElementById("activityDate").value = date;
 
-function addActivityToDate(date) {
-    showActivityForm();
-    document.getElementById("activityDate").value = date;
+    document.getElementById("activityForm").scrollIntoView({behavior:"smooth"});
 }
 
 function hideActivityForm() {
@@ -711,6 +1151,7 @@ function saveActivity() {
     let activity = {
         id: id ? Number(id) : Date.now(),
         date,
+        period: document.getElementById("activityPeriod").value,
         name,
         category: document.getElementById("activityCategory").value,
         time: document.getElementById("activityTime").value,
@@ -736,11 +1177,10 @@ function editActivity(id) {
     let a = trip.activities.find(a => a.id === id);
     if (!a) return;
 
-    showActivityForm();
+    showActivityForm(a.date,a.period || "Morning");
 
     document.getElementById("activityFormTitle").textContent = "Edit Activity";
     document.getElementById("activityId").value = a.id;
-    document.getElementById("activityDate").value = a.date;
     document.getElementById("activityName").value = a.name;
     document.getElementById("activityCategory").value = a.category;
     document.getElementById("activityTime").value = a.time || "";
@@ -755,27 +1195,127 @@ function deleteActivity(id) {
     trip.activities = trip.activities.filter(a => a.id !== id);
 
     saveData();
+    closeModal();
+    renderTrip();
+}
+
+// TRAVEL
+
+function showTravelForm(date="") {
+    document.getElementById("travelForm").style.display = "block";
+    document.getElementById("travelFormTitle").textContent = "New Travel Entry";
+    document.getElementById("travelId").value = "";
+
+    [
+        "travelName","travelTime","travelFrom","travelTo",
+        "travelProvider","travelReference","travelCost","travelNotes"
+    ].forEach(id => document.getElementById(id).value = "");
+
+    if (date) document.getElementById("travelDate").value = date;
+
+    document.getElementById("travelForm").scrollIntoView({behavior:"smooth"});
+}
+
+function hideTravelForm() {
+    document.getElementById("travelForm").style.display = "none";
+}
+
+function saveTravel() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    let name = document.getElementById("travelName").value.trim();
+    let date = document.getElementById("travelDate").value;
+    let id = document.getElementById("travelId").value;
+
+    if (!name) {
+        alert("Please enter a travel summary.");
+        return;
+    }
+
+    let travel = {
+        id: id ? Number(id) : Date.now(),
+        date,
+        type: document.getElementById("travelType").value,
+        name,
+        time: document.getElementById("travelTime").value,
+        from: document.getElementById("travelFrom").value.trim(),
+        to: document.getElementById("travelTo").value.trim(),
+        provider: document.getElementById("travelProvider").value.trim(),
+        reference: document.getElementById("travelReference").value.trim(),
+        cost: document.getElementById("travelCost").value,
+        notes: document.getElementById("travelNotes").value.trim()
+    };
+
+    if (id) {
+        trip.travel = trip.travel.map(t =>
+            t.id === Number(id) ? travel : t
+        );
+    } else {
+        trip.travel.push(travel);
+    }
+
+    saveData();
+    hideTravelForm();
+    renderTrip();
+}
+
+function editTravel(id) {
+    let trip = getCurrentTrip();
+    let t = trip.travel.find(t => t.id === id);
+    if (!t) return;
+
+    showTravelForm(t.date);
+
+    document.getElementById("travelFormTitle").textContent = "Edit Travel Entry";
+    document.getElementById("travelId").value = t.id;
+    document.getElementById("travelType").value = t.type;
+    document.getElementById("travelName").value = t.name;
+    document.getElementById("travelTime").value = t.time || "";
+    document.getElementById("travelFrom").value = t.from || "";
+    document.getElementById("travelTo").value = t.to || "";
+    document.getElementById("travelProvider").value = t.provider || "";
+    document.getElementById("travelReference").value = t.reference || "";
+    document.getElementById("travelCost").value = t.cost || "";
+    document.getElementById("travelNotes").value = t.notes || "";
+}
+
+function deleteTravel(id) {
+    if (!confirm("Delete this travel entry?")) return;
+
+    let trip = getCurrentTrip();
+    trip.travel = trip.travel.filter(t => t.id !== id);
+
+    saveData();
+    closeModal();
     renderTrip();
 }
 
 // ACCOMMODATION
 
-function showAccommodationForm() {
+function showAccommodationForm(date="") {
     document.getElementById("accommodationForm").style.display = "block";
     document.getElementById("accommodationFormTitle").textContent = "New Accommodation";
     document.getElementById("accommodationId").value = "";
 
     [
-        "accommodationName",
-        "accommodationLocation",
-        "checkin",
-        "checkout",
-        "accommodationCost",
-        "accommodationReference",
+        "accommodationName","accommodationLocation","checkin",
+        "checkout","accommodationCost","accommodationReference",
         "accommodationNotes"
     ].forEach(id => document.getElementById(id).value = "");
 
-    window.scrollTo(0,document.getElementById("accommodationForm").offsetTop);
+    if (date) {
+        document.getElementById("checkin").value = date;
+
+        let next = new Date(date + "T12:00:00");
+        next.setDate(next.getDate()+1);
+        document.getElementById("checkout").value =
+            next.getFullYear() + "-" +
+            String(next.getMonth()+1).padStart(2,"0") + "-" +
+            String(next.getDate()).padStart(2,"0");
+    }
+
+    document.getElementById("accommodationForm").scrollIntoView({behavior:"smooth"});
 }
 
 function hideAccommodationForm() {
@@ -830,7 +1370,7 @@ function editAccommodation(id) {
     let a = trip.accommodations.find(a => a.id === id);
     if (!a) return;
 
-    showAccommodationForm();
+    showAccommodationForm(a.checkin);
 
     document.getElementById("accommodationFormTitle").textContent = "Edit Accommodation";
     document.getElementById("accommodationId").value = a.id;
@@ -850,6 +1390,7 @@ function deleteAccommodation(id) {
     trip.accommodations = trip.accommodations.filter(a => a.id !== id);
 
     saveData();
+    closeModal();
     renderTrip();
 }
 
@@ -861,17 +1402,11 @@ function showBookingForm() {
     document.getElementById("bookingId").value = "";
 
     [
-        "bookingName",
-        "bookingProvider",
-        "bookingDate",
-        "bookingTime",
-        "bookingLocation",
-        "bookingCost",
-        "bookingReference",
-        "bookingNotes"
+        "bookingName","bookingProvider","bookingDate","bookingTime",
+        "bookingLocation","bookingCost","bookingReference","bookingNotes"
     ].forEach(id => document.getElementById(id).value = "");
 
-    window.scrollTo(0,document.getElementById("bookingForm").offsetTop);
+    document.getElementById("bookingForm").scrollIntoView({behavior:"smooth"});
 }
 
 function hideBookingForm() {
@@ -978,6 +1513,110 @@ function deleteBooking(id) {
     saveData();
     renderBookings();
 }
+
+// DETAILS WINDOW
+
+function openModal(title,body,actions="") {
+    document.getElementById("modalContent").innerHTML =
+        `<h2>${escapeHTML(title)}</h2>${body}`;
+
+    document.getElementById("modalActions").innerHTML = actions;
+    document.getElementById("detailsModal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("detailsModal").style.display = "none";
+}
+
+function closeModalOutside(event) {
+    if (event.target.id === "detailsModal") closeModal();
+}
+
+function showDetails(type,id) {
+    let trip = getCurrentTrip();
+    let item;
+
+    if (type === "activity") item = trip.activities.find(a => a.id === id);
+    if (type === "travel") item = trip.travel.find(t => t.id === id);
+    if (type === "accommodation") item = trip.accommodations.find(a => a.id === id);
+
+    if (!item) return;
+
+    let body = "";
+    let actions = "";
+
+    if (type === "activity") {
+        body = `
+            <p><strong>Date:</strong> ${formatDate(item.date)}</p>
+            <p><strong>Time of day:</strong> ${escapeHTML(item.period || "Morning")}</p>
+            <p><strong>Category:</strong> ${escapeHTML(item.category)}</p>
+            ${item.time ? `<p><strong>Time:</strong> ${escapeHTML(item.time)}</p>` : ""}
+            ${item.location ? `<p><strong>Location:</strong> ${escapeHTML(item.location)}</p>` : ""}
+            ${item.notes ? `<p><strong>Notes:</strong><br>${escapeHTML(item.notes).replace(/\n/g,"<br>")}</p>` : ""}
+        `;
+        actions = `
+            <button class="primary" onclick="closeModal();editActivity(${id})">Edit</button>
+            <button class="danger" onclick="deleteActivity(${id})">Delete</button>
+            <button class="secondary" onclick="closeModal()">Close</button>`;
+    }
+
+    if (type === "travel") {
+        body = `
+            <p><strong>Date:</strong> ${formatDate(item.date)}</p>
+            <p><strong>Transport:</strong> ${escapeHTML(item.type)}</p>
+            ${item.time ? `<p><strong>Departure time:</strong> ${escapeHTML(item.time)}</p>` : ""}
+            ${item.from ? `<p><strong>From:</strong> ${escapeHTML(item.from)}</p>` : ""}
+            ${item.to ? `<p><strong>To:</strong> ${escapeHTML(item.to)}</p>` : ""}
+            ${item.provider ? `<p><strong>Provider:</strong> ${escapeHTML(item.provider)}</p>` : ""}
+            ${item.reference ? `<p><strong>Reference:</strong> ${escapeHTML(item.reference)}</p>` : ""}
+            ${item.cost !== "" ? `<p><strong>Cost:</strong> ${escapeHTML(trip.currency)} ${money(item.cost)}</p>` : ""}
+            ${item.notes ? `<p><strong>Notes:</strong><br>${escapeHTML(item.notes).replace(/\n/g,"<br>")}</p>` : ""}
+        `;
+        actions = `
+            <button class="primary" onclick="closeModal();editTravel(${id})">Edit</button>
+            <button class="danger" onclick="deleteTravel(${id})">Delete</button>
+            <button class="secondary" onclick="closeModal()">Close</button>`;
+    }
+
+    if (type === "accommodation") {
+        body = `
+            <p><strong>Check-in:</strong> ${formatDate(item.checkin)}</p>
+            <p><strong>Check-out:</strong> ${formatDate(item.checkout)}</p>
+            ${item.location ? `<p><strong>Location:</strong> ${escapeHTML(item.location)}</p>` : ""}
+            ${item.cost !== "" ? `<p><strong>Cost:</strong> ${escapeHTML(trip.currency)} ${money(item.cost)}</p>` : ""}
+            ${item.reference ? `<p><strong>Reference:</strong> ${escapeHTML(item.reference)}</p>` : ""}
+            ${item.notes ? `<p><strong>Notes:</strong><br>${escapeHTML(item.notes).replace(/\n/g,"<br>")}</p>` : ""}
+        `;
+        actions = `
+            <button class="primary" onclick="closeModal();editAccommodation(${id})">Edit</button>
+            <button class="danger" onclick="deleteAccommodation(${id})">Delete</button>
+            <button class="secondary" onclick="closeModal()">Close</button>`;
+    }
+
+    openModal(item.name,body,actions);
+}
+
+function showDayItems(type,date) {
+    let trip = getCurrentTrip();
+
+    let items = type === "travel"
+        ? trip.travel.filter(t => t.date === date)
+        : trip.activities.filter(a => a.date === date);
+
+    let title = type === "travel" ? "Travel entries" : "Activities";
+
+    let body = items.map(item => `
+        <button class="summary-button"
+            onclick="closeModal();showDetails('${type}',${item.id})">
+            ${escapeHTML(item.name)}
+        </button>
+    `).join("");
+
+    openModal(title,body,
+        `<button class="secondary" onclick="closeModal()">Close</button>`);
+}
+
+// START APP
 
 renderTrips();
 
