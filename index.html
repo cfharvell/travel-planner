@@ -1917,127 +1917,117 @@ function deleteBudgetItem(id) {
 }
 
 function renderBudget() {
-    const trip = getCurrentTrip();
-    if (!trip) return;
+const trip = getCurrentTrip();
+if (!trip) return;
 
-    if (!trip.budgetItems) trip.budgetItems = [];
+if (!trip.budgetItems) trip.budgetItems = [];
 
-    const categories = [
-        "Flights",
-        "Land travel",
-        "Accommodation",
-        "Activities",
-        "Other"
-    ];
+let html = `
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th style="text-align:left;">Currency</th>
+                    <th style="text-align:right;">Amount</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+`;
 
-    let html = `
-        <div class="panel">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>Description</th>
-                        <th>Amount</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-    `;
-
-    trip.budgetItems.forEach(item => {
-        html += `
-            <tr>
-                <td>${escapeHTML(item.category)}</td>
-                <td>${escapeHTML(item.description)}</td>
-                <td>${escapeHTML(trip.currency)} ${money(item.amount)}</td>
-                <td>
-                    <button class="secondary" onclick="editBudgetItem(${Number(item.id)})">Edit</button>
-                    <button class="secondary" onclick="deleteBudgetItem(${Number(item.id)})">Delete</button>
-                </td>
-            </tr>
-        `;
-    });
-
-    if (trip.budgetItems.length === 0) {
-        html += `
-            <tr>
-                <td colspan="4">No budget items added yet.</td>
-            </tr>
-        `;
-    }
-
-    const total = trip.budgetItems.reduce(
-        (sum, item) => sum + Number(item.amount || 0), 0
-    );
-
+trip.budgetItems.forEach(item => {
     html += `
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <th colspan="2">Total</th>
-                        <th>${escapeHTML(trip.currency)} ${money(total)}</th>
-                        <th></th>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
+        <tr>
+            <td>${escapeHTML(item.category)}</td>
+            <td>${escapeHTML(item.description)}</td>
+            <td style="text-align:left;">${escapeHTML(trip.currency)}</td>
+            <td style="text-align:right;">${Number(item.amount).toLocaleString("en-AU", {minimumFractionDigits:2, maximumFractionDigits:2})}</td>
+            <td>
+                <button class="secondary" onclick="editBudgetItem(${Number(item.id)})">Edit</button>
+                <button class="secondary" onclick="deleteBudgetItem(${Number(item.id)})">Delete</button>
+            </td>
+        </tr>
     `;
+});
 
-    document.getElementById("budgetDetails").innerHTML = html;
+const total = trip.budgetItems.reduce(
+    (sum, item) => sum + Number(item.amount || 0), 0
+);
+
+html += `
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="2">Total</th>
+                    <th style="text-align:left;">${escapeHTML(trip.currency)}</th>
+                    <th style="text-align:right;">${total.toLocaleString("en-AU", {minimumFractionDigits:2, maximumFractionDigits:2})}</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+`;
+
+document.getElementById("budgetDetails").innerHTML = html;
+
 }
 
 function renderBudgetSummary() {
-    const trip = getCurrentTrip();
-    if (!trip) return;
+const trip = getCurrentTrip();
+if (!trip) return;
 
-    if (!trip.budgetItems) trip.budgetItems = [];
+if (!trip.budgetItems) trip.budgetItems = [];
 
-    const categories = [
-        "Flights",
-        "Land travel",
-        "Accommodation",
-        "Activities",
-        "Other"
-    ];
+const categories = [
+    "Flights",
+    "Land travel",
+    "Accommodation",
+    "Activities",
+    "Other"
+];
 
-    let html = `
-        <table>
-            <tbody>
-    `;
+let html = `
+    <table>
+        <tbody>
+`;
 
-    let total = 0;
+let total = 0;
 
-    categories.forEach(category => {
-        const subtotal = trip.budgetItems
-            .filter(item => item.category === category)
-            .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+categories.forEach(category => {
+    const subtotal = trip.budgetItems
+        .filter(item => item.category === category)
+        .reduce((sum, item) => sum + Number(item.amount || 0), 0);
 
-        total += subtotal;
-
-        html += `
-            <tr>
-                <td>${category}</td>
-                <td style="text-align:right;">
-                    ${escapeHTML(trip.currency)} ${money(subtotal)}
-                </td>
-            </tr>
-        `;
-    });
+    total += subtotal;
 
     html += `
-            <tr>
-                <th>Total</th>
-                <th style="text-align:right;">
-                    ${escapeHTML(trip.currency)} ${money(total)}
-                </th>
-            </tr>
-            </tbody>
-        </table>
+        <tr>
+            <td>${category}</td>
+            <td style="text-align:left;">${escapeHTML(trip.currency)}</td>
+            <td style="text-align:right;">
+                ${subtotal.toLocaleString("en-AU", {minimumFractionDigits:2, maximumFractionDigits:2})}
+            </td>
+        </tr>
     `;
+});
 
-    document.getElementById("budgetSummary").innerHTML = html;
-}
-    
+html += `
+        <tr>
+            <th>Total</th>
+            <th style="text-align:left;">${escapeHTML(trip.currency)}</th>
+            <th style="text-align:right;">
+                ${total.toLocaleString("en-AU", {minimumFractionDigits:2, maximumFractionDigits:2})}
+            </th>
+        </tr>
+        </tbody>
+    </table>
+`;
+
+document.getElementById("budgetSummary").innerHTML = html;
+
+}    
 </script>
 
 </body>
