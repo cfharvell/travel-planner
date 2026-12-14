@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173d35">
 <title>Travel Planner</title>
 
@@ -19,130 +19,156 @@ body {
 header {
     background: #173d35;
     color: white;
-    padding: 30px 22px;
+    padding: 25px 22px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 27px;
-}
-
-header p {
-    margin: 8px 0 0;
-    color: #d1ded8;
-}
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 7px 0 0; color: #cbdad3; }
 
 main {
     max-width: 850px;
-    margin: 30px auto;
-    padding: 0 18px;
+    margin: 25px auto;
+    padding: 0 16px;
 }
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-h2 { font-size: 21px; }
 
 button {
     border: none;
     border-radius: 7px;
-    padding: 12px 17px;
+    padding: 11px 15px;
     cursor: pointer;
     font-size: 14px;
     font-weight: bold;
 }
 
-.add {
-    background: #28765d;
-    color: white;
+button:active { transform: scale(.98); }
+
+.primary { background: #28765d; color: white; }
+.secondary { background: #e7ede8; color: #263b35; }
+.danger { background: #f9e9e7; color: #a13d35; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
-.add:hover { background: #1d5d49; }
+h2 { font-size: 21px; }
 
 .trip {
     background: white;
-    padding: 22px;
-    border-radius: 11px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 8px #0000000b;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 14px;
     border-left: 5px solid #28765d;
+    box-shadow: 0 2px 8px #00000009;
 }
 
-.trip h3 {
-    margin: 0 0 9px;
-    font-size: 20px;
-}
+.trip h3 { margin: 0 0 8px; font-size: 20px; }
+.trip p { color: #68776f; font-size: 14px; margin: 7px 0; }
 
-.trip p {
-    margin: 7px 0;
-    color: #64736c;
-    font-size: 14px;
-}
-
-.trip-actions {
-    margin-top: 16px;
-    display: flex;
-    gap: 9px;
-}
-
-.secondary {
-    background: #e9eee9;
-    color: #263b35;
-}
-
-.delete {
-    background: #f9e9e7;
-    color: #a13d35;
-}
+.trip-actions { margin-top: 15px; display: flex; gap: 8px; }
 
 .empty {
     background: white;
-    padding: 45px 20px;
+    padding: 35px;
     text-align: center;
-    border-radius: 11px;
+    border-radius: 10px;
     color: #718078;
 }
 
-#form {
-    display: none;
+.panel {
     background: white;
-    padding: 24px;
-    border-radius: 11px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 10px #00000012;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#tripForm, #activityForm {
+    display: none;
 }
 
 label {
     display: block;
-    margin: 15px 0 6px;
-    font-size: 14px;
+    margin: 14px 0 6px;
+    font-size: 13px;
     font-weight: bold;
 }
 
-input, select {
+input, select, textarea {
     width: 100%;
-    padding: 12px;
+    padding: 11px;
     border: 1px solid #d5ddd7;
     border-radius: 6px;
     font-size: 15px;
+    font-family: inherit;
 }
+
+textarea { min-height: 80px; resize: vertical; }
 
 .form-buttons {
     display: flex;
-    gap: 10px;
-    margin-top: 22px;
+    gap: 9px;
+    margin-top: 20px;
 }
+
+#tripScreen { display: none; }
+
+.trip-header {
+    background: #173d35;
+    color: white;
+    padding: 23px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.trip-header p { color: #d1ded8; font-size: 14px; }
+
+.day {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px #00000009;
+}
+
+.day-heading {
+    background: #e9eee9;
+    padding: 15px 18px;
+}
+
+.day-heading h3 { margin: 0; font-size: 16px; }
+.day-heading p { margin: 5px 0 0; font-size: 13px; color: #718078; }
+
+.day-content { padding: 15px 18px; }
+
+.activity {
+    border-left: 3px solid #28765d;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    background: #f8faf7;
+}
+
+.activity h4 { margin: 3px 0 7px; font-size: 15px; }
+.activity p { margin: 5px 0; font-size: 13px; color: #68776f; }
+
+.activity-actions { display: flex; gap: 7px; margin-top: 10px; }
+
+.small {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.day-empty { color: #9aa49e; font-size: 13px; padding: 8px 0 14px; }
+
+.back { margin-bottom: 15px; }
 
 footer {
     text-align: center;
-    padding: 30px;
     color: #87938c;
     font-size: 12px;
+    padding: 25px;
 }
 </style>
 </head>
@@ -156,19 +182,23 @@ footer {
 
 <main>
 
+<!-- HOME SCREEN -->
+
+<div id="homeScreen">
+
     <div class="topbar">
         <h2>My Trips</h2>
-        <button class="add" onclick="showForm()">+ Add Trip</button>
+        <button class="primary" onclick="showTripForm()">+ Add Trip</button>
     </div>
 
-    <div id="form">
+    <div class="panel" id="tripForm">
         <h2>New Trip</h2>
 
         <label>Trip name</label>
         <input id="name" placeholder="e.g. China Adventure">
 
         <label>Destinations</label>
-        <input id="destination" placeholder="e.g. Shanghai, Huangshan, Wuyuan">
+        <input id="destination" placeholder="e.g. Shanghai, Huangshan">
 
         <label>Departure date</label>
         <input id="start" type="date">
@@ -179,7 +209,7 @@ footer {
         <label>Budget</label>
         <input id="budget" type="number" min="0" placeholder="e.g. 2500">
 
-        <label>Budget currency</label>
+        <label>Currency</label>
         <select id="currency">
             <option value="AUD">AUD – Australian Dollar</option>
             <option value="USD">USD – US Dollar</option>
@@ -191,46 +221,121 @@ footer {
         </select>
 
         <div class="form-buttons">
-            <button class="add" onclick="saveTrip()">Save Trip</button>
-            <button class="secondary" onclick="hideForm()">Cancel</button>
+            <button class="primary" onclick="saveTrip()">Save Trip</button>
+            <button class="secondary" onclick="hideTripForm()">Cancel</button>
         </div>
     </div>
 
     <div id="trips"></div>
 
+</div>
+
+<!-- INDIVIDUAL TRIP SCREEN -->
+
+<div id="tripScreen">
+
+    <button class="secondary back" onclick="goHome()">← Back to My Trips</button>
+
+    <div id="tripOverview"></div>
+
+    <div class="topbar">
+        <h2>Daily Itinerary</h2>
+        <button class="primary" onclick="showActivityForm()">+ Add Activity</button>
+    </div>
+
+    <div class="panel" id="activityForm">
+
+        <h2 id="activityFormTitle">New Activity</h2>
+
+        <input type="hidden" id="activityId">
+
+        <label>Date</label>
+        <select id="activityDate"></select>
+
+        <label>Activity name</label>
+        <input id="activityName" placeholder="e.g. Visit the Great Wall">
+
+        <label>Category</label>
+        <select id="activityCategory">
+            <option value="Sightseeing">Sightseeing</option>
+            <option value="Transport">Transport</option>
+            <option value="Accommodation">Accommodation</option>
+            <option value="Food & Drink">Food & Drink</option>
+            <option value="Walking / Hiking">Walking / Hiking</option>
+            <option value="Activity / Tour">Activity / Tour</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Time (optional)</label>
+        <input id="activityTime" type="time">
+
+        <label>Location (optional)</label>
+        <input id="activityLocation" placeholder="Address or location">
+
+        <label>Notes (optional)</label>
+        <textarea id="activityNotes" placeholder="Details, booking information, things to remember..."></textarea>
+
+        <div class="form-buttons">
+            <button class="primary" onclick="saveActivity()">Save Activity</button>
+            <button class="secondary" onclick="hideActivityForm()">Cancel</button>
+        </div>
+
+    </div>
+
+    <div id="itinerary"></div>
+
+</div>
+
 </main>
 
-<footer>
-    Travel Planner · Your personal travel companion
-</footer>
+<footer>Travel Planner · Your personal travel companion</footer>
 
 <script>
 
 let trips = JSON.parse(localStorage.getItem("travelTrips") || "[]");
+let currentTripId = null;
 
 function saveData() {
     localStorage.setItem("travelTrips", JSON.stringify(trips));
 }
 
-function showForm() {
-    document.getElementById("form").style.display = "block";
-    document.getElementById("name").focus();
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[c]);
 }
 
-function hideForm() {
-    document.getElementById("form").style.display = "none";
+function getCurrentTrip() {
+    return trips.find(t => t.id === currentTripId);
+}
+
+function formatDate(date) {
+    if (!date) return "";
+    return new Date(date + "T12:00:00").toLocaleDateString(
+        "en-AU",
+        { weekday:"short", day:"numeric", month:"short", year:"numeric" }
+    );
+}
+
+function showTripForm() {
+    document.getElementById("tripForm").style.display = "block";
+}
+
+function hideTripForm() {
+    document.getElementById("tripForm").style.display = "none";
 }
 
 function saveTrip() {
-    const name = document.getElementById("name").value.trim();
-    const destination = document.getElementById("destination").value.trim();
-    const start = document.getElementById("start").value;
-    const end = document.getElementById("end").value;
-    const budget = document.getElementById("budget").value;
-    const currency = document.getElementById("currency").value;
+    let name = document.getElementById("name").value.trim();
+    let destination = document.getElementById("destination").value.trim();
+    let start = document.getElementById("start").value;
+    let end = document.getElementById("end").value;
+    let budget = document.getElementById("budget").value;
+    let currency = document.getElementById("currency").value;
 
     if (!name || !destination || !start || !end) {
-        alert("Please enter a trip name, destination and both dates.");
+        alert("Please complete the trip name, destination and dates.");
         return;
     }
 
@@ -241,46 +346,32 @@ function saveTrip() {
 
     trips.push({
         id: Date.now(),
-        name,
-        destination,
-        start,
-        end,
-        budget,
-        currency
+        name, destination, start, end, budget, currency,
+        activities: []
     });
 
     saveData();
-    hideForm();
+    hideTripForm();
 
-    document.getElementById("name").value = "";
-    document.getElementById("destination").value = "";
-    document.getElementById("start").value = "";
-    document.getElementById("end").value = "";
-    document.getElementById("budget").value = "";
+    ["name","destination","start","end","budget"].forEach(
+        id => document.getElementById(id).value = ""
+    );
 
     renderTrips();
 }
 
 function deleteTrip(id) {
-    if (!confirm("Delete this trip?")) return;
+    if (!confirm("Delete this entire trip and its itinerary?")) return;
 
-    trips = trips.filter(trip => trip.id !== id);
+    trips = trips.filter(t => t.id !== id);
     saveData();
     renderTrips();
 }
 
-function formatDate(date) {
-    if (!date) return "";
-    return new Date(date + "T12:00:00").toLocaleDateString(
-        "en-AU",
-        { day: "numeric", month: "short", year: "numeric" }
-    );
-}
-
 function renderTrips() {
-    const container = document.getElementById("trips");
+    let container = document.getElementById("trips");
 
-    if (trips.length === 0) {
+    if (!trips.length) {
         container.innerHTML = `
             <div class="empty">
                 <div style="font-size:38px">🌏</div>
@@ -290,34 +381,199 @@ function renderTrips() {
         return;
     }
 
-    container.innerHTML = trips.map(trip => `
+    container.innerHTML = trips.map(t => `
         <div class="trip">
-            <h3>${escapeHTML(trip.name)}</h3>
-            <p>📍 ${escapeHTML(trip.destination)}</p>
-            <p>📅 ${formatDate(trip.start)} – ${formatDate(trip.end)}</p>
-            <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " +
-                Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
+            <h3>${escapeHTML(t.name)}</h3>
+            <p>📍 ${escapeHTML(t.destination)}</p>
+            <p>📅 ${formatDate(t.start)} – ${formatDate(t.end)}</p>
+            <p>💰 Budget: ${t.budget ? escapeHTML(t.currency) + " " + Number(t.budget).toLocaleString("en-AU") : "Not set"}</p>
             <div class="trip-actions">
-                <button class="delete" onclick="deleteTrip(${trip.id})">
-                    Delete
-                </button>
+                <button class="primary" onclick="openTrip(${t.id})">Open Trip →</button>
+                <button class="danger" onclick="deleteTrip(${t.id})">Delete</button>
             </div>
         </div>
     `).join("");
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+function openTrip(id) {
+    currentTripId = id;
+
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    if (!trip.activities) trip.activities = [];
+
+    document.getElementById("homeScreen").style.display = "none";
+    document.getElementById("tripScreen").style.display = "block";
+
+    renderTrip();
+    window.scrollTo(0,0);
+}
+
+function goHome() {
+    currentTripId = null;
+    document.getElementById("tripScreen").style.display = "none";
+    document.getElementById("homeScreen").style.display = "block";
+    hideActivityForm();
+    renderTrips();
+    window.scrollTo(0,0);
+}
+
+function getDays(trip) {
+    let days = [];
+    let current = new Date(trip.start + "T12:00:00");
+    let end = new Date(trip.end + "T12:00:00");
+
+    while (current <= end && days.length < 366) {
+        days.push(current.toISOString().slice(0,10));
+        current.setDate(current.getDate() + 1);
+    }
+
+    return days;
+}
+
+function renderTrip() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    let days = getDays(trip);
+
+    document.getElementById("tripOverview").innerHTML = `
+        <div class="trip-header">
+            <h2>${escapeHTML(trip.name)}</h2>
+            <p>📍 ${escapeHTML(trip.destination)}</p>
+            <p>📅 ${formatDate(trip.start)} – ${formatDate(trip.end)}</p>
+            <p>💰 Budget: ${trip.budget ? escapeHTML(trip.currency) + " " + Number(trip.budget).toLocaleString("en-AU") : "Not set"}</p>
+            <p>🗓 ${days.length} days</p>
+        </div>`;
+
+    let select = document.getElementById("activityDate");
+    let previousDate = select.value;
+
+    select.innerHTML = days.map((d,i) =>
+        `<option value="${d}">Day ${i+1} – ${formatDate(d)}</option>`
+    ).join("");
+
+    if (days.includes(previousDate)) select.value = previousDate;
+
+    let container = document.getElementById("itinerary");
+
+    container.innerHTML = days.map((date,i) => {
+        let activities = (trip.activities || [])
+            .filter(a => a.date === date)
+            .sort((a,b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
+        return `
+        <div class="day">
+            <div class="day-heading">
+                <h3>Day ${i+1} – ${formatDate(date)}</h3>
+                <p>${activities.length} ${activities.length === 1 ? "activity" : "activities"}</p>
+            </div>
+            <div class="day-content">
+                ${activities.length ? activities.map(a => `
+                    <div class="activity">
+                        <p>${a.time ? "🕒 " + escapeHTML(a.time) + " · " : ""}${escapeHTML(a.category)}</p>
+                        <h4>${escapeHTML(a.name)}</h4>
+                        ${a.location ? `<p>📍 ${escapeHTML(a.location)}</p>` : ""}
+                        ${a.notes ? `<p>${escapeHTML(a.notes).replace(/\n/g,"<br>")}</p>` : ""}
+                        <div class="activity-actions">
+                            <button class="secondary small" onclick="editActivity(${a.id})">Edit</button>
+                            <button class="danger small" onclick="deleteActivity(${a.id})">Delete</button>
+                        </div>
+                    </div>
+                `).join("") : `<div class="day-empty">Nothing planned yet.</div>`}
+                <button class="secondary small" onclick="addActivityToDate('${date}')">+ Add to this day</button>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+function showActivityForm() {
+    document.getElementById("activityForm").style.display = "block";
+    document.getElementById("activityFormTitle").textContent = "New Activity";
+    document.getElementById("activityId").value = "";
+    document.getElementById("activityName").value = "";
+    document.getElementById("activityTime").value = "";
+    document.getElementById("activityLocation").value = "";
+    document.getElementById("activityNotes").value = "";
+    window.scrollTo(0,document.getElementById("activityForm").offsetTop);
+}
+
+function addActivityToDate(date) {
+    showActivityForm();
+    document.getElementById("activityDate").value = date;
+}
+
+function hideActivityForm() {
+    document.getElementById("activityForm").style.display = "none";
+}
+
+function saveActivity() {
+    let trip = getCurrentTrip();
+    if (!trip) return;
+
+    let name = document.getElementById("activityName").value.trim();
+    let date = document.getElementById("activityDate").value;
+    let id = document.getElementById("activityId").value;
+
+    if (!name) {
+        alert("Please enter an activity name.");
+        return;
+    }
+
+    let activity = {
+        id: id ? Number(id) : Date.now(),
+        date,
+        name,
+        category: document.getElementById("activityCategory").value,
+        time: document.getElementById("activityTime").value,
+        location: document.getElementById("activityLocation").value.trim(),
+        notes: document.getElementById("activityNotes").value.trim()
+    };
+
+    if (id) {
+        trip.activities = trip.activities.map(a =>
+            a.id === Number(id) ? activity : a
+        );
+    } else {
+        trip.activities.push(activity);
+    }
+
+    saveData();
+    hideActivityForm();
+    renderTrip();
+}
+
+function editActivity(id) {
+    let trip = getCurrentTrip();
+    let a = trip.activities.find(a => a.id === id);
+    if (!a) return;
+
+    showActivityForm();
+
+    document.getElementById("activityFormTitle").textContent = "Edit Activity";
+    document.getElementById("activityId").value = a.id;
+    document.getElementById("activityDate").value = a.date;
+    document.getElementById("activityName").value = a.name;
+    document.getElementById("activityCategory").value = a.category;
+    document.getElementById("activityTime").value = a.time || "";
+    document.getElementById("activityLocation").value = a.location || "";
+    document.getElementById("activityNotes").value = a.notes || "";
+}
+
+function deleteActivity(id) {
+    if (!confirm("Delete this activity?")) return;
+
+    let trip = getCurrentTrip();
+    trip.activities = trip.activities.filter(a => a.id !== id);
+
+    saveData();
+    renderTrip();
 }
 
 renderTrips();
 
 </script>
+
 </body>
 </html>
