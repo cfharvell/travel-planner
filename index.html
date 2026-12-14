@@ -72,7 +72,7 @@ h2 { font-size: 21px; }
 
 .empty {
     background: white;
-    padding: 35px;
+    padding: 25px;
     text-align: center;
     border-radius: 10px;
     color: #718078;
@@ -125,9 +125,7 @@ textarea { min-height: 80px; resize: vertical; }
 
 .trip-header p { color: #d1ded8; font-size: 14px; }
 
-.section {
-    margin-top: 30px;
-}
+.section { margin-top: 30px; }
 
 .section-title {
     border-bottom: 1px solid #dce3dd;
@@ -159,17 +157,37 @@ textarea { min-height: 80px; resize: vertical; }
     background: #f8faf7;
 }
 
-.activity h4, .record h4 { margin: 3px 0 7px; font-size: 15px; }
-.activity p, .record p { margin: 5px 0; font-size: 13px; color: #68776f; }
+.accommodation-record {
+    border-left-color: #b58a42;
+}
 
-.activity-actions { display: flex; gap: 7px; margin-top: 10px; }
+.activity h4, .record h4 {
+    margin: 3px 0 7px;
+    font-size: 15px;
+}
+
+.activity p, .record p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #68776f;
+}
+
+.activity-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+}
 
 .small {
     padding: 7px 10px;
     font-size: 12px;
 }
 
-.day-empty { color: #9aa49e; font-size: 13px; padding: 8px 0 14px; }
+.day-empty {
+    color: #9aa49e;
+    font-size: 13px;
+    padding: 8px 0 14px;
+}
 
 .back { margin-bottom: 15px; }
 
@@ -178,6 +196,12 @@ footer {
     color: #87938c;
     font-size: 12px;
     padding: 25px;
+}
+
+@media (max-width: 550px) {
+    .topbar { align-items: flex-start; }
+    .topbar button { padding: 9px 10px; }
+    .trip-actions { flex-wrap: wrap; }
 }
 </style>
 </head>
@@ -190,6 +214,8 @@ footer {
 </header>
 
 <main>
+
+<!-- HOME SCREEN -->
 
 <div id="homeScreen">
 
@@ -237,19 +263,27 @@ footer {
 
 </div>
 
+<!-- INDIVIDUAL TRIP SCREEN -->
+
 <div id="tripScreen">
 
     <button class="secondary back" onclick="goHome()">← Back to My Trips</button>
 
     <div id="tripOverview"></div>
 
-    <!-- ITINERARY -->
+    <!-- DAILY ITINERARY -->
 
     <div class="section">
+
         <div class="topbar">
             <h2>Daily Itinerary</h2>
-            <button class="primary" onclick="showActivityForm()">+ Add Activity</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="primary" onclick="showActivityForm()">+ Activity</button>
+                <button class="primary" onclick="showAccommodationForm()">+ Stay</button>
+            </div>
         </div>
+
+        <!-- ACTIVITY FORM -->
 
         <div class="panel" id="activityForm">
 
@@ -266,7 +300,6 @@ footer {
             <select id="activityCategory">
                 <option value="Sightseeing">Sightseeing</option>
                 <option value="Transport">Transport</option>
-                <option value="Accommodation">Accommodation</option>
                 <option value="Food & Drink">Food & Drink</option>
                 <option value="Walking / Hiking">Walking / Hiking</option>
                 <option value="Activity / Tour">Activity / Tour</option>
@@ -280,7 +313,7 @@ footer {
             <input id="activityLocation" placeholder="Address or location">
 
             <label>Notes (optional)</label>
-            <textarea id="activityNotes" placeholder="Details, booking information, things to remember..."></textarea>
+            <textarea id="activityNotes" placeholder="Details, things to remember..."></textarea>
 
             <div class="form-buttons">
                 <button class="primary" onclick="saveActivity()">Save Activity</button>
@@ -288,18 +321,10 @@ footer {
             </div>
         </div>
 
-        <div id="itinerary"></div>
-    </div>
-
-    <!-- ACCOMMODATION -->
-
-    <div class="section">
-        <div class="topbar">
-            <h2 class="section-title">🏨 Accommodation</h2>
-            <button class="primary" onclick="showAccommodationForm()">+ Add Stay</button>
-        </div>
+        <!-- ACCOMMODATION FORM -->
 
         <div class="panel" id="accommodationForm">
+
             <h2 id="accommodationFormTitle">New Accommodation</h2>
             <input type="hidden" id="accommodationId">
 
@@ -330,18 +355,21 @@ footer {
             </div>
         </div>
 
-        <div id="accommodationList"></div>
+        <div id="itinerary"></div>
+
     </div>
 
     <!-- BOOKINGS -->
 
     <div class="section">
+
         <div class="topbar">
             <h2 class="section-title">🎫 Bookings</h2>
             <button class="primary" onclick="showBookingForm()">+ Add Booking</button>
         </div>
 
         <div class="panel" id="bookingForm">
+
             <h2 id="bookingFormTitle">New Booking</h2>
             <input type="hidden" id="bookingId">
 
@@ -376,7 +404,7 @@ footer {
             <input id="bookingReference" placeholder="Confirmation number or reference">
 
             <label>Notes (optional)</label>
-            <textarea id="bookingNotes" placeholder="Details, instructions, baggage allowance, cancellation terms..."></textarea>
+            <textarea id="bookingNotes" placeholder="Details, instructions, cancellation terms..."></textarea>
 
             <div class="form-buttons">
                 <button class="primary" onclick="saveBooking()">Save Booking</button>
@@ -385,6 +413,7 @@ footer {
         </div>
 
         <div id="bookingList"></div>
+
     </div>
 
 </div>
@@ -516,7 +545,6 @@ function openTrip(id) {
     let trip = getCurrentTrip();
     if (!trip) return;
 
-    // Add new data fields to older trips without affecting existing information.
     if (!trip.activities) trip.activities = [];
     if (!trip.accommodations) trip.accommodations = [];
     if (!trip.bookings) trip.bookings = [];
@@ -532,6 +560,7 @@ function openTrip(id) {
 
 function goHome() {
     currentTripId = null;
+
     document.getElementById("tripScreen").style.display = "none";
     document.getElementById("homeScreen").style.display = "block";
 
@@ -543,7 +572,7 @@ function goHome() {
     window.scrollTo(0,0);
 }
 
-// ITINERARY
+// DAILY ITINERARY
 
 function getDays(trip) {
     let days = [];
@@ -585,17 +614,25 @@ function renderTrip() {
     let container = document.getElementById("itinerary");
 
     container.innerHTML = days.map((date,i) => {
+
         let activities = (trip.activities || [])
             .filter(a => a.date === date)
             .sort((a,b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
 
+        // Accommodation appears on every night from check-in up to checkout.
+        let stays = (trip.accommodations || [])
+            .filter(a => a.checkin <= date && a.checkout > date);
+
         return `
         <div class="day">
+
             <div class="day-heading">
                 <h3>Day ${i+1} – ${formatDate(date)}</h3>
-                <p>${activities.length} ${activities.length === 1 ? "activity" : "activities"}</p>
+                <p>${activities.length} ${activities.length === 1 ? "activity" : "activities"}${stays.length ? " · " + stays.length + " accommodation" : ""}</p>
             </div>
+
             <div class="day-content">
+
                 ${activities.length ? activities.map(a => `
                     <div class="activity">
                         <p>${a.time ? "🕒 " + escapeHTML(a.time) + " · " : ""}${escapeHTML(a.category)}</p>
@@ -608,14 +645,34 @@ function renderTrip() {
                         </div>
                     </div>
                 `).join("") : `<div class="day-empty">Nothing planned yet.</div>`}
-                <button class="secondary small" onclick="addActivityToDate('${date}')">+ Add to this day</button>
+
+                ${stays.map(a => `
+                    <div class="activity accommodation-record">
+                        <p>🏨 ACCOMMODATION</p>
+                        <h4>${escapeHTML(a.name)}</h4>
+                        ${a.location ? `<p>📍 ${escapeHTML(a.location)}</p>` : ""}
+                        <p>Check-in: ${formatDate(a.checkin)}</p>
+                        <p>Check-out: ${formatDate(a.checkout)}</p>
+                        ${a.cost !== "" ? `<p>💰 ${escapeHTML(trip.currency)} ${money(a.cost)}</p>` : ""}
+                        ${a.reference ? `<p>🔖 Reference: ${escapeHTML(a.reference)}</p>` : ""}
+                        ${a.notes ? `<p>${escapeHTML(a.notes).replace(/\n/g,"<br>")}</p>` : ""}
+                        <div class="activity-actions">
+                            <button class="secondary small" onclick="editAccommodation(${a.id})">Edit</button>
+                            <button class="danger small" onclick="deleteAccommodation(${a.id})">Delete</button>
+                        </div>
+                    </div>
+                `).join("")}
+
+                <button class="secondary small" onclick="addActivityToDate('${date}')">+ Add activity to this day</button>
+
             </div>
         </div>`;
     }).join("");
 
-    renderAccommodations();
     renderBookings();
 }
+
+// ACTIVITIES
 
 function showActivityForm() {
     document.getElementById("activityForm").style.display = "block";
@@ -625,6 +682,7 @@ function showActivityForm() {
     document.getElementById("activityTime").value = "";
     document.getElementById("activityLocation").value = "";
     document.getElementById("activityNotes").value = "";
+
     window.scrollTo(0,document.getElementById("activityForm").offsetTop);
 }
 
@@ -707,9 +765,15 @@ function showAccommodationForm() {
     document.getElementById("accommodationFormTitle").textContent = "New Accommodation";
     document.getElementById("accommodationId").value = "";
 
-    ["accommodationName","accommodationLocation","checkin","checkout",
-     "accommodationCost","accommodationReference","accommodationNotes"]
-        .forEach(id => document.getElementById(id).value = "");
+    [
+        "accommodationName",
+        "accommodationLocation",
+        "checkin",
+        "checkout",
+        "accommodationCost",
+        "accommodationReference",
+        "accommodationNotes"
+    ].forEach(id => document.getElementById(id).value = "");
 
     window.scrollTo(0,document.getElementById("accommodationForm").offsetTop);
 }
@@ -758,35 +822,7 @@ function saveAccommodation() {
 
     saveData();
     hideAccommodationForm();
-    renderAccommodations();
-}
-
-function renderAccommodations() {
-    let trip = getCurrentTrip();
-    let container = document.getElementById("accommodationList");
-
-    let stays = [...(trip.accommodations || [])]
-        .sort((a,b) => a.checkin.localeCompare(b.checkin));
-
-    if (!stays.length) {
-        container.innerHTML = `<div class="empty">No accommodation added yet.</div>`;
-        return;
-    }
-
-    container.innerHTML = stays.map(a => `
-        <div class="record">
-            <h4>${escapeHTML(a.name)}</h4>
-            <p>📍 ${escapeHTML(a.location)}</p>
-            <p>📅 ${formatDate(a.checkin)} – ${formatDate(a.checkout)}</p>
-            ${a.cost !== "" ? `<p>💰 ${escapeHTML(trip.currency)} ${money(a.cost)}</p>` : ""}
-            ${a.reference ? `<p>🔖 Reference: ${escapeHTML(a.reference)}</p>` : ""}
-            ${a.notes ? `<p>${escapeHTML(a.notes).replace(/\n/g,"<br>")}</p>` : ""}
-            <div class="activity-actions">
-                <button class="secondary small" onclick="editAccommodation(${a.id})">Edit</button>
-                <button class="danger small" onclick="deleteAccommodation(${a.id})">Delete</button>
-            </div>
-        </div>
-    `).join("");
+    renderTrip();
 }
 
 function editAccommodation(id) {
@@ -814,7 +850,7 @@ function deleteAccommodation(id) {
     trip.accommodations = trip.accommodations.filter(a => a.id !== id);
 
     saveData();
-    renderAccommodations();
+    renderTrip();
 }
 
 // BOOKINGS
@@ -824,9 +860,16 @@ function showBookingForm() {
     document.getElementById("bookingFormTitle").textContent = "New Booking";
     document.getElementById("bookingId").value = "";
 
-    ["bookingName","bookingProvider","bookingDate","bookingTime",
-     "bookingLocation","bookingCost","bookingReference","bookingNotes"]
-        .forEach(id => document.getElementById(id).value = "");
+    [
+        "bookingName",
+        "bookingProvider",
+        "bookingDate",
+        "bookingTime",
+        "bookingLocation",
+        "bookingCost",
+        "bookingReference",
+        "bookingNotes"
+    ].forEach(id => document.getElementById(id).value = "");
 
     window.scrollTo(0,document.getElementById("bookingForm").offsetTop);
 }
