@@ -839,7 +839,9 @@ function renderTrips() {
         return;
     }
 
-    container.innerHTML = trips.map(t => `
+container.innerHTML = [...trips]
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map(t => `
         <div class="trip">
             <h3>${escapeHTML(t.name)}</h3>
             <p>📍 ${escapeHTML(t.destination)}</p>
