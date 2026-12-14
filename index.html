@@ -655,7 +655,7 @@ footer {
 
     <!-- BOOKINGS -->
 
-    <div class="section">
+ <div class="section" id="bookingsSection">
 
         <div class="topbar">
             <h2 class="section-title">🎫 Bookings</h2>
@@ -1817,8 +1817,9 @@ function openBudget() {
 
     if (!trip.budgetItems) trip.budgetItems = [];
 
-    document.getElementById("tripScreen").style.display = "none";
-    document.getElementById("budgetScreen").style.display = "block";
+   document.getElementById("tripScreen").style.display = "none";
+document.getElementById("bookingsSection").style.display = "none";
+document.getElementById("budgetScreen").style.display = "block";
 
     hideBudgetForm();
     renderBudget();
@@ -1827,6 +1828,7 @@ function openBudget() {
 function closeBudget() {
     document.getElementById("budgetScreen").style.display = "none";
     document.getElementById("tripScreen").style.display = "block";
+    document.getElementById("bookingsSection").style.display = "block";
 
     renderBudgetSummary();
 }
