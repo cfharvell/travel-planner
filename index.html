@@ -176,18 +176,28 @@ h2 { font-size: 21px; }
 
 label {
     display: block;
-    margin: 14px 0 6px;
+    margin: 17px 0 7px;
     font-size: 13px;
     font-weight: bold;
+    color: #40564c;
 }
 
 input, select, textarea {
     width: 100%;
-    padding: 11px;
+    padding: 12px;
     border: 1px solid #d5ddd7;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 15px;
     font-family: inherit;
+    color: #263b35;
+    background: #fdfefd;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #28765d;
+    box-shadow: 0 0 0 3px #28765d1a;
 }
 
 textarea { min-height: 80px; resize: vertical; }
