@@ -1440,35 +1440,45 @@ function renderItineraryTable(days, trip) {
                 ${placeButton(trip.dailyPlaces[date],date)}
             </td>
 
-            <td>
-                ${summaryButtons(travel,"travel")}
-                <button class="add-cell-button"
-                    onclick="showTravelForm('${date}')">+ Add</button>
-            </td>
+          <td>
+    ${travel.length
+        ? summaryButtons(travel,"travel")
+        : `<button class="add-cell-button"
+            onclick="showTravelForm('${date}')">+ Add</button>`
+    }
+</td>
 
-            <td>
-                ${summaryButtons(morning,"activity")}
-                <button class="add-cell-button"
-                    onclick="showActivityForm('${date}','Morning')">+ Add</button>
-            </td>
+<td>
+    ${morning.length
+        ? summaryButtons(morning,"activity")
+        : `<button class="add-cell-button"
+            onclick="showActivityForm('${date}','Morning')">+ Add</button>`
+    }
+</td>
 
-            <td>
-                ${summaryButtons(afternoon,"activity")}
-                <button class="add-cell-button"
-                    onclick="showActivityForm('${date}','Afternoon')">+ Add</button>
-            </td>
+ <td>
+    ${afternoon.length
+        ? summaryButtons(afternoon,"activity")
+        : `<button class="add-cell-button"
+            onclick="showActivityForm('${date}','Afternoon')">+ Add</button>`
+    }
+</td>
 
-            <td>
-                ${summaryButtons(evening,"activity")}
-                <button class="add-cell-button"
-                    onclick="showActivityForm('${date}','Evening')">+ Add</button>
-            </td>
+<td>
+    ${evening.length
+        ? summaryButtons(evening,"activity")
+        : `<button class="add-cell-button"
+            onclick="showActivityForm('${date}','Evening')">+ Add</button>`
+    }
+</td>
 
-            <td>
-                ${summaryButtons(stays,"accommodation")}
-                <button class="add-cell-button"
-                    onclick="showAccommodationForm('${date}')">+ Add</button>
-            </td>
+<td>
+    ${stays.length
+        ? summaryButtons(stays,"accommodation")
+        : `<button class="add-cell-button"
+            onclick="showAccommodationForm('${date}')">+ Add</button>`
+    }
+</td>
         </tr>`;
     }).join("");
 }
