@@ -968,6 +968,55 @@ function saveData() {
     localStorage.setItem("travelTrips", JSON.stringify(trips));
 }
 
+// FIREBASE AUTHENTICATION
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDnCrlS08-cfJBufOiTJh79ijgJjRhlIi4",
+    authDomain: "chris-and-ellen-travel-planner.firebaseapp.com",
+    projectId: "chris-and-ellen-travel-planner",
+    storageBucket: "chris-and-ellen-travel-planner.firebasestorage.app",
+    messagingSenderId: "799169913971",
+    appId: "1:799169913971:web:3d5fc63c7aff03bf313606"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+// Sign in with Google
+function signInWithGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    auth.signInWithPopup(provider)
+        .catch(error => {
+            console.error("Sign-in error:", error);
+            alert("Unable to sign in: " + error.message);
+        });
+}
+
+// Sign out
+function signOutUser() {
+    auth.signOut();
+}
+
+// Monitor sign-in status
+auth.onAuthStateChanged(user => {
+
+    const status = document.getElementById("authStatus");
+    const signInButton = document.getElementById("signInButton");
+    const signOutButton = document.getElementById("signOutButton");
+
+    if (user) {
+        status.textContent = "Signed in as " + user.email;
+        signInButton.style.display = "none";
+        signOutButton.style.display = "inline-block";
+    } else {
+        status.textContent = "Not signed in";
+        signInButton.style.display = "inline-block";
+        signOutButton.style.display = "none";
+    }
+});
+   
 // EXPORT DATA
 
 function exportData() {
