@@ -1017,18 +1017,54 @@ function signOutUser() {
     auth.signOut();
 }
 
-// Monitor sign-in status
-auth.onAuthStateChanged(user => {
+// Monitor sign-in status and synchronise trips
+auth.onAuthStateChanged(async user => {
 
     const status = document.getElementById("authStatus");
     const signInButton = document.getElementById("signInButton");
     const signOutButton = document.getElementById("signOutButton");
 
     if (user) {
-        status.textContent = "Signed in as " + user.email;
+
+        status.textContent = "Signing in and synchronising...";
         signInButton.style.display = "none";
         signOutButton.style.display = "inline-block";
+
+        cloudReady = false;
+
+        try {
+            const sharedDoc = await db.collection("sharedTrips").doc("main").get();
+
+            if (sharedDoc.exists) {
+
+                // Cloud data already exists: use it
+                const cloudData = sharedDoc.data();
+                trips = Array.isArray(cloudData.trips) ? cloudData.trips : [];
+
+                localStorage.setItem("travelTrips", JSON.stringify(trips));
+
+            } else {
+
+                // First sign-in: upload existing local trips
+                await db.collection("sharedTrips").doc("main").set({
+                    trips: trips
+                });
+            }
+
+            cloudReady = true;
+            status.textContent = "Signed in as " + user.email + " — Synced";
+            renderTrips();
+
+        } catch (error) {
+
+            console.error("Cloud synchronisation failed:", error);
+            status.textContent = "Signed in as " + user.email + " — Sync unavailable";
+            renderTrips();
+        }
+
     } else {
+
+        cloudReady = false;
         status.textContent = "Not signed in";
         signInButton.style.display = "inline-block";
         signOutButton.style.display = "none";
