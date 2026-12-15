@@ -907,26 +907,25 @@ async function handleImportFile(event) {
         }));
 
         // Ask what the user wants to do
-        const choice = prompt(
-            `This backup contains ${importedTrips.length} trips.\n\n` +
-            "Type MERGE to add trips to your existing data.\n" +
-            "Type REPLACE to replace all existing data.\n\n" +
-            "Cancel to abandon the import."
-        );
-
+     const choice = prompt(
+    `This backup contains ${importedTrips.length} trips.\n\n` +
+    "Type MERGE to add new trips while retaining existing trip data.\n" +
+    "Type REVERT to restore trips from the backup, replacing existing versions.\n\n" +
+    "Cancel to abandon the import."
+);
         if (!choice) return;
 
         const action = choice.trim().toUpperCase();
 
-        if (action !== "MERGE" && action !== "REPLACE") {
-            alert("Please enter MERGE or REPLACE.");
+  if (action !== "MERGE" && action !== "REVERT") {
+            alert("Please enter MERGE or REVERT.");
             return;
         }
 
         if (!confirm(
             action === "MERGE"
                 ? "Continue with merging these trips?"
-                : "WARNING: This will replace all your existing trips. Continue?"
+            : "WARNING: This will replace matching trips with the versions in the backup, and add any new trips. Continue?"
         )) {
             return;
         }
@@ -934,7 +933,7 @@ async function handleImportFile(event) {
         // Automatically download a backup of current data
         exportData();
 
-        if (action === "REPLACE") {
+        if (action === "REVERT") {
 
             trips = importedTrips;
 
