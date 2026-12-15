@@ -101,7 +101,25 @@ h2 { font-size: 21px; }
     line-height: 1.4;
 }
 
-.trip-actions { margin-top: 15px; display: flex; gap: 8px; }
+.trip-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.trip-actions button {
+    min-width: 105px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.trip-actions .primary:hover {
+    background: #1f624b;
+}
+
+.trip-actions .danger:hover {
+    background: #f3d9d6;
+}
 
 .empty {
     background: white;
