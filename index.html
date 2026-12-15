@@ -27,6 +27,17 @@ header {
 .header-content {
     max-width: 1200px;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 10px;
+    flex-shrink: 0;
 }
 
 header h1 {
@@ -514,8 +525,11 @@ footer {
 
 <header>
     <div class="header-content">
-        <h1>✈ Chris and Ellen's Travel Planner</h1>
-        <p>Our trips, plans and adventures in one place.</p>
+        <img src="icon-192-maskable.png" alt="" class="header-logo">
+        <div class="header-text">
+            <h1>Chris and Ellen's Travel Planner</h1>
+            <p>Our trips, plans and adventures in one place.</p>
+        </div>
     </div>
 </header>
 
