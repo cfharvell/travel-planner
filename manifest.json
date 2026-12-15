@@ -1,6 +1,6 @@
 {
   "name": "Chris and Ellen's Travel Planner",
-  "short_name": "Piggles OTM",
+  "short_name": "pygls OTM",
   "description": "Our trips, plans and adventures in one place.",
   "start_url": "./",
   "scope": "./",
