@@ -964,8 +964,25 @@ footer {
 let trips = JSON.parse(localStorage.getItem("travelTrips") || "[]");
 let currentTripId = null;
 
+let cloudReady = false;
+let cloudSaveQueue = Promise.resolve();
+
 function saveData() {
+    // Always save locally
     localStorage.setItem("travelTrips", JSON.stringify(trips));
+
+    // Also save to the cloud once synchronisation is ready
+    if (cloudReady && auth.currentUser) {
+        const snapshot = JSON.stringify(trips);
+
+        cloudSaveQueue = cloudSaveQueue
+            .then(() => db.collection("sharedTrips").doc("main").set({
+                trips: JSON.parse(snapshot)
+            }))
+            .catch(error => {
+                console.error("Cloud save failed:", error);
+            });
+    }
 }
 
 // FIREBASE AUTHENTICATION
