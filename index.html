@@ -1528,45 +1528,55 @@ function renderMobileItinerary(days, trip) {
                 <div class="mobile-row">
                     <div class="mobile-label">Travel</div>
                     <div class="mobile-items">
-                        ${mobileItems(travel,"travel")}
-                        <button class="add-cell-button"
-                            onclick="showTravelForm('${date}')">+ Add travel</button>
+                   ${travel.length
+    ? mobileItems(travel,"travel")
+    : `<button class="add-cell-button"
+        onclick="showTravelForm('${date}')">+ Add travel</button>`
+}
                     </div>
                 </div>
 
                 <div class="mobile-row">
                     <div class="mobile-label">Morning</div>
                     <div class="mobile-items">
-                        ${mobileItems(morning,"activity")}
-                        <button class="add-cell-button"
-                            onclick="showActivityForm('${date}','Morning')">+ Add</button>
+ ${morning.length
+    ? mobileItems(morning,"activity")
+    : `<button class="add-cell-button"
+        onclick="showActivityForm('${date}','Morning')">+ Add</button>`
+}
                     </div>
                 </div>
 
                 <div class="mobile-row">
                     <div class="mobile-label">Afternoon</div>
                     <div class="mobile-items">
-                        ${mobileItems(afternoon,"activity")}
-                        <button class="add-cell-button"
-                            onclick="showActivityForm('${date}','Afternoon')">+ Add</button>
+     ${afternoon.length
+    ? mobileItems(afternoon,"activity")
+    : `<button class="add-cell-button"
+        onclick="showActivityForm('${date}','Afternoon')">+ Add</button>`
+}
                     </div>
                 </div>
 
                 <div class="mobile-row">
                     <div class="mobile-label">Evening</div>
                     <div class="mobile-items">
-                        ${mobileItems(evening,"activity")}
-                        <button class="add-cell-button"
-                            onclick="showActivityForm('${date}','Evening')">+ Add</button>
+     ${evening.length
+    ? mobileItems(evening,"activity")
+    : `<button class="add-cell-button"
+        onclick="showActivityForm('${date}','Evening')">+ Add</button>`
+}
                     </div>
                 </div>
 
                 <div class="mobile-row">
                     <div class="mobile-label">Accommodation</div>
                     <div class="mobile-items">
-                        ${mobileItems(stays,"accommodation")}
-                        <button class="add-cell-button"
-                            onclick="showAccommodationForm('${date}')">+ Add stay</button>
+    ${stays.length
+    ? mobileItems(stays,"accommodation")
+    : `<button class="add-cell-button"
+        onclick="showAccommodationForm('${date}')">+ Add stay</button>`
+}
                     </div>
                 </div>
 
