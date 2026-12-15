@@ -861,6 +861,122 @@ function exportData() {
 
     URL.revokeObjectURL(url);
 }
+
+// IMPORT DATA
+
+async function handleImportFile(event) {
+
+    const file = event.target.files[0];
+    if (!file) return;
+
+    try {
+        const text = await file.text();
+        const backup = JSON.parse(text);
+
+        // Validate the backup file
+        if (
+            backup.app !== "Our Travel Planner" ||
+            backup.dataVersion !== 1 ||
+            !Array.isArray(backup.trips)
+        ) {
+            alert("This doesn't appear to be a valid Travel Planner backup.");
+            return;
+        }
+
+        // Validate individual trips
+        const validTrips = backup.trips.every(trip =>
+            trip &&
+            trip.id !== undefined &&
+            trip.name &&
+            typeof trip.name === "string"
+        );
+
+        if (!validTrips) {
+            alert("The backup contains invalid trip information.");
+            return;
+        }
+
+        const importedTrips = backup.trips.map(trip => ({
+            ...trip,
+            dailyPlaces: trip.dailyPlaces || {},
+            activities: trip.activities || [],
+            travel: trip.travel || [],
+            accommodations: trip.accommodations || [],
+            bookings: trip.bookings || [],
+            budgetItems: trip.budgetItems || []
+        }));
+
+        // Ask what the user wants to do
+        const choice = prompt(
+            `This backup contains ${importedTrips.length} trips.\n\n` +
+            "Type MERGE to add trips to your existing data.\n" +
+            "Type REPLACE to replace all existing data.\n\n" +
+            "Cancel to abandon the import."
+        );
+
+        if (!choice) return;
+
+        const action = choice.trim().toUpperCase();
+
+        if (action !== "MERGE" && action !== "REPLACE") {
+            alert("Please enter MERGE or REPLACE.");
+            return;
+        }
+
+        if (!confirm(
+            action === "MERGE"
+                ? "Continue with merging these trips?"
+                : "WARNING: This will replace all your existing trips. Continue?"
+        )) {
+            return;
+        }
+
+        // Automatically download a backup of current data
+        exportData();
+
+        if (action === "REPLACE") {
+
+            trips = importedTrips;
+
+        } else {
+
+            const existingIds = new Set(
+                trips.map(trip => String(trip.id))
+            );
+
+            const newTrips = importedTrips.filter(
+                trip => !existingIds.has(String(trip.id))
+            );
+
+            trips = [...trips, ...newTrips];
+
+            if (newTrips.length < importedTrips.length) {
+                alert(
+                    `${importedTrips.length - newTrips.length} duplicate trip(s) were skipped.`
+                );
+            }
+        }
+
+        // Save and refresh the app
+        currentTripId = null;
+
+        saveData();
+        renderTrips();
+
+        alert("Import completed successfully!");
+
+    } catch (error) {
+
+        alert("There was a problem reading this backup file. No changes have been made.");
+
+        console.error(error);
+
+    } finally {
+
+        // Allow the same file to be selected again
+        event.target.value = "";
+    }
+}
    
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
