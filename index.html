@@ -73,11 +73,18 @@ h2 { font-size: 21px; }
 
 .trip {
     background: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 14px;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #e5eae5;
     border-left: 5px solid #28765d;
-    box-shadow: 0 2px 8px #00000009;
+    box-shadow: 0 3px 10px #0000000a;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.trip:hover {
+    box-shadow: 0 5px 16px #00000012;
+    transform: translateY(-2px);
 }
 
 .trip h3 { margin: 0 0 8px; font-size: 20px; }
