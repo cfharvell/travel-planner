@@ -422,10 +422,13 @@ footer {
 
 <div id="homeScreen">
 
-    <div class="topbar">
-        <h2>My Trips</h2>
+<div class="topbar">
+    <h2>My Trips</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="secondary" onclick="exportData()">↓ Export Data</button>
         <button class="primary" onclick="showTripForm()">+ Add Trip</button>
     </div>
+</div>
 
     <div class="panel" id="tripForm">
         <h2>New Trip</h2>
@@ -817,6 +820,39 @@ function saveData() {
     localStorage.setItem("travelTrips", JSON.stringify(trips));
 }
 
+// EXPORT DATA
+
+function exportData() {
+
+    const backup = {
+        app: "Our Travel Planner",
+        dataVersion: 1,
+        exportDate: new Date().toISOString(),
+        trips: trips
+    };
+
+    const data = JSON.stringify(backup, null, 2);
+
+    const blob = new Blob([data], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    link.download = `travel-planner-backup-${today}.json`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+   
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
         "&":"&amp;", "<":"&lt;", ">":"&gt;",
