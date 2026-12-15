@@ -48,18 +48,51 @@ main {
 
 button {
     border: none;
-    border-radius: 7px;
-    padding: 11px 15px;
+    border-radius: 8px;
+    padding: 11px 16px;
     cursor: pointer;
     font-size: 14px;
     font-weight: bold;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
 }
 
-button:active { transform: scale(.98); }
+button:active {
+    transform: scale(.98);
+}
 
-.primary { background: #28765d; color: white; }
-.secondary { background: #e7ede8; color: #263b35; }
-.danger { background: #f9e9e7; color: #a13d35; }
+button:focus-visible {
+    outline: 3px solid #c18b55;
+    outline-offset: 2px;
+}
+
+.primary {
+    background: #28765d;
+    color: white;
+}
+
+.primary:hover {
+    background: #1f624b;
+    box-shadow: 0 2px 5px #00000018;
+}
+
+.secondary {
+    background: #e7ede8;
+    color: #263b35;
+}
+
+.secondary:hover {
+    background: #d9e3da;
+}
+
+.danger {
+    background: #f9e9e7;
+    color: #a13d35;
+}
+
+.danger:hover {
+    background: #f3d9d6;
+}
 
 .topbar {
     display: flex;
