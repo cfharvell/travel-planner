@@ -426,9 +426,18 @@ footer {
     <h2>My Trips</h2>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="secondary" onclick="exportData()">↓ Export Data</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">↑ Import Data</button>
         <button class="primary" onclick="showTripForm()">+ Add Trip</button>
     </div>
 </div>
+
+<input
+    type="file"
+    id="importFile"
+    accept=".json,application/json"
+    style="display:none;"
+    onchange="handleImportFile(event)"
+>
 
     <div class="panel" id="tripForm">
         <h2>New Trip</h2>
