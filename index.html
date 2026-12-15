@@ -533,6 +533,24 @@ footer {
     </div>
 </header>
 
+<div id="authBar" style="max-width:1200px; margin:12px auto; padding:0 20px; text-align:right;">
+
+    <span id="authStatus" style="margin-right:12px;">
+        Checking sign-in...
+    </span>
+
+    <button id="signInButton" class="primary"
+        onclick="signInWithGoogle()">
+        Sign in with Google
+    </button>
+
+    <button id="signOutButton" class="secondary"
+        onclick="signOutUser()" style="display:none;">
+        Sign out
+    </button>
+
+</div>
+   
 <main>
 
 <!-- HOME SCREEN -->
