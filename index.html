@@ -1335,33 +1335,75 @@ function deleteTrip(id) {
     renderTrips();
 }
 
+let tripView = "current";
+
+function setTripView(view) {
+    tripView = view;
+
+    document.getElementById("currentTripsButton").className =
+        view === "current" ? "primary" : "secondary";
+
+    document.getElementById("pastTripsButton").className =
+        view === "past" ? "primary" : "secondary";
+
+    renderTrips();
+}
+
 function renderTrips() {
     let container = document.getElementById("trips");
 
-    if (!trips.length) {
+    // Calculate the date 10 days ago.
+    let cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setDate(cutoff.getDate() - 10);
+
+    let cutoffString =
+        cutoff.getFullYear() + "-" +
+        String(cutoff.getMonth() + 1).padStart(2, "0") + "-" +
+        String(cutoff.getDate()).padStart(2, "0");
+
+    // Filter trips according to the selected view.
+    let filteredTrips = trips.filter(t => {
+        if (tripView === "past") {
+            return t.end < cutoffString;
+        } else {
+            return t.end >= cutoffString;
+        }
+    });
+
+    // Display an appropriate message if there are no trips.
+    if (!filteredTrips.length) {
         container.innerHTML = `
             <div class="empty">
                 <div style="font-size:38px">🌏</div>
-                <h3>No trips planned yet</h3>
-                <p>Start planning your next adventure!</p>
+                <h3>${tripView === "past"
+                    ? "No past trips"
+                    : "No current trips planned"}</h3>
+                <p>${tripView === "past"
+                    ? "Your completed trips will appear here."
+                    : "Start planning your next adventure!"}</p>
             </div>`;
         return;
     }
 
-container.innerHTML = [...trips]
-    .sort((a, b) => a.start.localeCompare(b.start))
-    .map(t => `
-        <div class="trip">
-            <h3>${escapeHTML(t.name)}</h3>
-            <p>📍 ${escapeHTML(t.destination)}</p>
-            <p>📅 ${formatDate(t.start)} – ${formatDate(t.end)}</p>
-            <p>💰 Budget: ${t.budget ? escapeHTML(t.currency) + " " + Number(t.budget).toLocaleString("en-AU") : "Not set"}</p>
-            <div class="trip-actions">
-                <button class="primary" onclick="openTrip(${t.id})">Open Trip →</button>
-                <button class="danger" onclick="deleteTrip(${t.id})">Delete</button>
+    // Display the filtered trips.
+    container.innerHTML = [...filteredTrips]
+        .sort((a, b) => a.start.localeCompare(b.start))
+        .map(t => `
+            <div class="trip">
+                <h3>${escapeHTML(t.name)}</h3>
+                <p>📍 ${escapeHTML(t.destination)}</p>
+                <p>📅 ${formatDate(t.start)} – ${formatDate(t.end)}</p>
+                <p>💰 Budget: ${t.budget
+                    ? escapeHTML(t.currency) + " " +
+                      Number(t.budget).toLocaleString("en-AU")
+                    : "Not set"}</p>
+                <div class="trip-actions">
+                    <button class="primary" onclick="openTrip(${t.id})">Open Trip →</button>
+                    <button class="danger" onclick="deleteTrip(${t.id})">Delete</button>
+                </div>
             </div>
-        </div>
-    `).join("");
+        `).join("");
 }
 
 function openTrip(id) {
