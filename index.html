@@ -609,6 +609,20 @@ footer {
         </div>
     </div>
 
+  <div class="trip-filter">
+        <button id="currentTripsButton"
+                class="primary"
+                onclick="setTripView('current')">
+            Current Trips
+        </button>
+
+        <button id="pastTripsButton"
+                class="secondary"
+                onclick="setTripView('past')">
+            Past Trips
+        </button>
+    </div>
+
     <div id="trips"></div>
 
 </div>
