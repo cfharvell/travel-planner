@@ -114,6 +114,19 @@ button:focus-visible {
     margin-bottom: 20px;
 }
 
+.home-topbar {
+    justify-content: flex-start;
+    gap: 18px;
+}
+
+.home-data-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 35px;
+    padding-bottom: 15px;
+}
+   
 h2 { font-size: 21px; }
 
 .trip {
@@ -568,14 +581,10 @@ footer {
 
 <div id="homeScreen">
 
-<div class="topbar">
-    <h2>My Trips</h2>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="secondary" onclick="exportData()">↓ Export Data</button>
-        <button class="secondary" onclick="document.getElementById('importFile').click()">↑ Import Data</button>
+    <div class="topbar home-topbar">
+        <h2>My Trips</h2>
         <button class="primary" onclick="showTripForm()">+ Add Trip</button>
     </div>
-</div>
 
 <input
     type="file"
@@ -637,6 +646,11 @@ footer {
     <div id="trips"></div>
 
 </div>
+
+    <div class="home-data-buttons">
+        <button class="secondary" onclick="exportData()">↓ Export Data</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">↑ Import Data</button>
+    </div>
 
 <!-- INDIVIDUAL TRIP SCREEN -->
 
